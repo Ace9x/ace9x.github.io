@@ -281,11 +281,6 @@ function renderProducts() {
       ? `${items.length} ${items.length === 1 ? "piece matches" : "pieces match"} ${state.query.trim()}.`
       : "";
   }
-  const count = $("#result-count");
-  if (count) {
-    const noun = state.products.length === 1 ? "piece" : "pieces";
-    count.textContent = query ? `${items.length} shown` : `${state.products.length} ${noun}`;
-  }
 }
 
 function productCard(product, index) {
@@ -1074,8 +1069,6 @@ function applyBrand(brand) {
   if (about && brand.bio) about.textContent = brand.bio;
   const note = $("#about-note");
   if (note) note.textContent = "Wicked Lyfe is apparel. Sold out pieces stay on the page. In-stock pieces check out on Jim.";
-  const shopNote = $("#shop-note");
-  if (shopNote) shopNote.textContent = "Sold out pieces stay on the page. Buy on an in-stock piece pays on Jim.";
   if (brand.brand_name) {
     document.title = `${brand.brand_name} — Apparel`;
     document.querySelectorAll("[data-brand]").forEach((node) => {
