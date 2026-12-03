@@ -19,11 +19,15 @@
     <meta property="og:image" content="assets/brand/logo-header.png" />
     <link rel="icon" href="favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-    <link rel="preload" href="assets/brand/logo-hero.webp" as="image" type="image/webp" />
+    <link rel="preload" href="assets/brand/logo-hero.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preload" href="assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <script>try{if(sessionStorage.getItem("wlSeen"))document.documentElement.classList.add("wl-seen");sessionStorage.setItem("wlSeen","1")}catch(e){}</script>
   </head>
   <body>
+    <div class="wl-ld" aria-hidden="true"><div class="c2"></div><div class="c1"><b><span style="--i:0">W</span><span style="--i:1">i</span><span style="--i:2">c</span><span style="--i:3">k</span><span style="--i:4">e</span><span style="--i:5">d</span><span style="--i:6">&nbsp;</span><span style="--i:7">L</span><span style="--i:8">y</span><span style="--i:9">f</span><span style="--i:10">e</span></b><i></i></div></div>
+    <div class="wl-grain" aria-hidden="true"></div>
     <p id="announcement" class="announcement" hidden></p>
     <a class="skip" href="#shop">Skip to the collection</a>
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -77,6 +81,8 @@
       </div>
       <nav class="section-nav" aria-label="Sections">
         <a href="#shop">Shop</a>
+        <a href="#rack">Rack</a>
+        <a href="#lookbook">Lookbook</a>
         <a href="#music">Music</a>
         <a href="#talk">Talk to us</a>
       </nav>
@@ -102,6 +108,8 @@
           </picture>
         </div>
         <div class="hero-frame">
+          <p class="wl-word" aria-hidden="true"><span class="ch"><i><b style="--i:0">W</b></i></span><span class="ch"><i><b style="--i:1">i</b></i></span><span class="ch"><i><b style="--i:2">c</b></i></span><span class="ch"><i><b style="--i:3">k</b></i></span><span class="ch"><i><b style="--i:4">e</b></i></span><span class="ch"><i><b style="--i:5">d</b></i></span><span class="sp"></span><span class="ch"><i><b style="--i:7">L</b></i></span><span class="ch"><i><b style="--i:8">y</b></i></span><span class="ch"><i><b style="--i:9">f</b></i></span><span class="ch"><i><b style="--i:10">e</b></i></span></p>
+          <svg class="wl-ribbon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-120 620 C 160 380, 420 820, 720 560 S 1100 120, 1300 360 S 1500 760, 1620 640" stroke="#c8102e" stroke-width="58" opacity=".92"/></svg>
           <figure class="hero-shot">
             <img
               class="hero-night"
@@ -125,12 +133,17 @@
         <a class="hero-cta" href="#shop">Shop the collection</a>
       </section>
 
+      <div class="wl-mq" data-wl-marquee="1.2">
+        <p class="sr-only">Wicked Lyfe. Make art, make out, make money. Property of Wicked Lyfe Inc.</p>
+        <div class="wl-skew" aria-hidden="true"><div class="wl-mt"><span>Wicked Lyfe <em>make art</em></span><span>Wicked Lyfe <em>make out</em></span><span>Wicked Lyfe <em>make money</em></span><span>Wicked Lyfe <em>property of W.L.I.</em></span></div></div>
+      </div>
+
       <section class="shop" id="shop" aria-labelledby="shop-title">
         <div class="wrap">
           <div class="section-head">
             <div>
               <p class="eyebrow">Collection</p>
-              <h2 class="display" id="shop-title">Shop</h2>
+              <h2 data-split class="display" id="shop-title">Shop</h2>
               <p class="result-count" id="result-count">Loading the shop</p>
             </div>
             <p class="section-note" id="shop-note">Sold out pieces stay on the page. Buy on an in-stock piece pays on Jim.</p>
@@ -154,6 +167,28 @@
         </div>
       </section>
 
+
+      <section class="wl-rack" id="rack" aria-labelledby="rack-title">
+        <div class="wrap">
+          <p class="eyebrow">The rack</p>
+          <h2 class="display" id="rack-title" data-split>Pick your piece.</h2>
+          <p class="rack-help" data-reveal>Drag the rail or keep scrolling. Tap a hanger to pull the piece forward, flip it front to back, and open it in the shop.</p>
+        </div>
+        <div class="rack-stage">
+          <div class="rack-rail" aria-hidden="true"></div>
+          <div class="rack-track" role="list" aria-label="Pieces on the rack"></div>
+        </div>
+      </section>
+
+      <section class="wl-lb" id="lookbook" aria-labelledby="lb-title">
+        <div class="wrap">
+          <p class="eyebrow">Lookbook</p>
+          <h2 class="display" id="lb-title" data-split>Worn in.</h2>
+        </div>
+        <div class="lb-scroll"><div class="lb-track"><figure class="lb-frame "><img src="assets/motion/hero-night-720.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Night shift</b><span>Campaign</span></figcaption></figure><figure class="lb-frame "><img src="assets/motion/bleach-dye-chain-stain-front-720.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Bleach Dye</b><span>One-of-one</span></figcaption></figure><figure class="lb-frame "><img src="assets/motion/distress-purple-rain-long-sleeve-back-720.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Purple Rain</b><span>One-of-one</span></figcaption></figure><figure class="lb-frame "><img src="assets/motion/hero-studio-720.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Studio</b><span>Campaign</span></figcaption></figure><figure class="lb-frame "><img src="assets/motion/grey-blk-chain-stain-cross-crew-front-720.webp" alt="" width="720" height="960" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Chain Stain</b><span>One-of-one</span></figcaption></figure><figure class="lb-frame wide"><img src="assets/motion/about-still-960.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><figcaption class="lb-cap"><b>Make art</b><span>W.L.I.</span></figcaption></figure></div></div>
+        <div class="lb-progress" aria-hidden="true"><i></i></div>
+      </section>
+
       <div class="mark-divider">
         <picture>
           <source srcset="assets/brand/xx-smiley-white.webp" type="image/webp" />
@@ -164,8 +199,8 @@
       <section class="music" id="music" aria-labelledby="music-title">
         <div class="wrap">
           <p class="eyebrow">Music</p>
-          <h2 class="display" id="music-title">Music</h2>
-          <p class="music-lead">Releases from the founder, on the same page as the shop.</p>
+          <h2 data-split class="display" id="music-title">Music</h2>
+          <p class="music-lead" data-reveal>Releases from the founder, on the same page as the shop.</p>
           <p class="music-action">
             <a class="btn" id="listen-link" href="https://unitedmasters.com/a/dayxday" target="_blank" rel="noopener noreferrer">Listen on all platforms</a>
           </p>
@@ -192,7 +227,7 @@
               <source srcset="assets/brand/wli-brush.webp" type="image/webp" />
               <img class="about-mark" src="assets/brand/wli-brush.png" alt="W.L.I. EST. 2002" width="891" height="526" />
             </picture>
-            <h2 class="display" id="about-title">Taking on everything.</h2>
+            <h2 data-split class="display" id="about-title">Taking on everything.</h2>
             <p id="about-bio">Taking on everything — Music, Acting, Art, Media. We just getting started. Join the community.</p>
             <p id="about-note">Wicked Lyfe is apparel. Sold out pieces stay on the page. In-stock pieces check out on Jim.</p>
           </div>
@@ -203,7 +238,7 @@
         <div class="wrap talk-grid">
           <div>
             <p class="eyebrow">Talk to us</p>
-            <h2 class="display" id="talk-title">Write the site team.</h2>
+            <h2 data-split class="display" id="talk-title">Write the site team.</h2>
             <p class="help">New gear, a change to the site, or an idea. This form is how you reach us.</p>
             <form id="talk-form" action="#talk" method="post">
               <div class="field">
@@ -262,7 +297,7 @@
       </section>
     </main>
 
-    <div class="marquee">
+    <div class="marquee" data-wl-marquee="1">
       <p class="sr-only">Property of Wicked Lyfe Inc.</p>
       <div class="marquee-track" aria-hidden="true">
         <img src="assets/brand/property-of-white.webp" alt="" width="900" height="348" />
@@ -409,6 +444,23 @@
       </div>
     </dialog>
 
+
+    <dialog id="rack-pull" class="rack-pull" aria-labelledby="rp-title">
+      <button type="button" class="rp-close" aria-label="Put it back on the rack">×</button>
+      <div class="rp-in">
+        <div class="rp-img"><img src="assets/motion/hero-night-720.webp" alt="" width="720" height="960" /></div>
+        <div class="rp-info">
+          <p class="eyebrow">Off the rack</p>
+          <h2 id="rp-title">Piece</h2>
+          <p class="rp-status"></p>
+          <p class="rp-desc"></p>
+          <div class="rp-styles" role="group" aria-label="Views"></div>
+          <div><p class="label">Size</p><div class="rp-sizes"></div></div>
+          <div class="rp-actions"><button type="button" class="btn rp-shop" data-quick="">Open in the shop</button><a class="btn btn-ghost rp-close-link" href="#shop">Shop the collection</a></div>
+        </div>
+      </div>
+    </dialog>
     <script type="module" src="js/app.js"></script>
+    <script>addEventListener("load",function(){document.documentElement.classList.add("wl-loaded");var s=document.createElement("script");s.src="js/wl-motion.js";document.body.appendChild(s)})</script>
   </body>
 </html>

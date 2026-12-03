@@ -273,6 +273,8 @@ function renderProducts() {
     grid.replaceChildren(...items.map((product, index) => productCard(product, index)));
   }
   grid.setAttribute("aria-busy", "false");
+  window.__wlProducts = state.products;
+  window.dispatchEvent(new CustomEvent("wl:products", { detail: state.products }));
   const status = $("#filter-status");
   if (status) {
     status.textContent = query
