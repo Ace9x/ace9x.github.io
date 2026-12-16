@@ -146,7 +146,8 @@
 .close { text-align: center; padding: 20px 20px 48px; }
 .badge {
   display: block;
-  width: min(240px, 62vw);
+  width: 220px;
+  max-width: 100%;
   height: auto;
   margin: 0 auto 16px;
   padding: 0;
