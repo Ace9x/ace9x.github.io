@@ -1,0 +1,99 @@
+.page {
+  min-height: 100vh;
+  background: #eef2ff;
+  color: #10182e;
+  color-scheme: light;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 96px;
+  overflow-x: clip;
+  width: 100%;
+}
+.brand { display: none; }
+.main { padding: 16px 16px 32px; min-width: 0; max-width: 100%; }
+.mobileBar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.mobileBar img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.mobileBar strong, .mobileBar span { display: block; }
+.mobileBar span { color: #51607e; font-size: 0.85rem; }
+.mobileBar a {
+  margin-left: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: white;
+  border: 1px solid #dadce0;
+  text-decoration: none;
+  font-weight: 700;
+}
+.kicker { letter-spacing: 0.16em; text-transform: uppercase; color: #1446d8; font-size: 0.75rem; margin: 0; }
+.main h2 { margin: 6px 0 14px; font-size: clamp(1.8rem, 7vw, 2.6rem); letter-spacing: -0.04em; }
+.when, .how, .footer { margin-top: 18px; background: white; border-radius: 24px; padding: 16px; min-width: 0; max-width: 100%; }
+.whenHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.whenHead h3, .how h3 { margin: 0; }
+.whenHead p, .how li, .footer p { color: #51607e; }
+.days, .times { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; min-width: 0; max-width: 100%; }
+.days button, .times button {
+  min-height: 48px;
+  border: 1px solid #d5def2;
+  background: #f7f8ff;
+  border-radius: 14px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.days button[aria-pressed="true"], .times button[aria-pressed="true"] {
+  background: #1446d8;
+  color: white;
+  border-color: #1446d8;
+}
+.go {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #10182e;
+  color: white;
+  text-decoration: none;
+  font-weight: 750;
+  margin-top: 8px;
+  padding: 12px 18px;
+  text-align: center;
+}
+.how ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.footer p { margin: 4px 0; }
+@media (min-width: 980px) {
+  .page { grid-template-columns: 380px minmax(0, 1fr); padding-bottom: 0; }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+    background:
+      radial-gradient(400px 240px at 20% 0%, rgba(122, 243, 255, 0.25), transparent 60%),
+      #07101f;
+    color: white;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+  .logo { width: 210px; }
+  .face { width: 120px; height: 120px; border-radius: 28px; object-fit: cover; }
+  .brand h1 { font-size: 2.6rem; letter-spacing: -0.04em; margin: 0; line-height: 0.95; }
+  .google {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: white;
+    color: #1f1f1f;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .small { color: #c5d0ea; }
+  .mobileBar { display: none; }
+  .main { padding: 36px 40px 64px; }
+}

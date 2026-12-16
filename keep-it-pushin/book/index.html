@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef2ff">
+<title>Book · Keep It Pushin Cleaning Services LLC</title>
+<meta name="description" content="Booking-first homepage concept for Keep It Pushin Cleaning Services LLC. Live price total and sample New York time slots.">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch.png">
+<link rel="preload" href="../assets/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/logo-script.webp" as="image">
+<link rel="preload" href="../assets/fonts/syne-normal-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/fonts-sans.css">
+
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/interactive.css">
+<link rel="stylesheet" href="../css/book.css">
+<link rel="stylesheet" href="../css/demo.css">
+</head>
+<body class="bookish" style="background:#eef2ff;color:#10182e">
+<a class="skip" href="#top">Skip to content</a>
+<noscript><section class="noscript"><p>The calculator and sample times need JavaScript. Prices stay on the page: bathroom $25, kitchen $40, living room $15, hallway $10, bedroom $100.</p></section></noscript>
+<div class="page">
+    <aside class="brand">
+      <img class="logo" src="../assets/logo-script.webp" width="520" height="273" alt="Keep It Pushin Cleaning Services LLC">
+      <img class="face" src="../assets/ceo-face.webp" width="340" height="350" alt="">
+      <h1>Book the clean. Know the price.</h1>
+      <p>Professional. Reliable. Detail Oriented.</p>
+      <a class="google" href="#book-demo" data-demo="signin">Sign in with Google</a>
+      <p class="small">Brooklyn, New York<br>(347) 614-6606</p>
+    </aside>
+    <main class="main" id="top">
+      <header class="mobileBar">
+        <img src="../assets/ceo-face.webp" width="340" height="350" alt="">
+        <div><strong>Keep It Pushin</strong><span>Brooklyn</span></div>
+        <a href="#book-demo" data-demo="signin">Sign in</a>
+      </header>
+      <p class="kicker">Booking</p>
+      <h2>Your appointment starts here.</h2>
+      <div class="calc book">
+        <div class="calcHead">
+          <div>
+            <p class="kicker">Price calculator</p>
+            <h3>See it before you book.</h3>
+          </div>
+          <div class="presets">
+            <button type="button" data-preset="refresh">Refresh · $80</button>
+            <button type="button" data-preset="home">Whole home · $230</button>
+          </div>
+        </div>
+        <ul class="rows"><li>
+            <div><strong>Bathroom</strong><span>$25.00 each · Sanitized bath, fresh floor.</span></div>
+            <div class="stepper">
+              <button type="button" data-step="bathroom" data-dir="-1" aria-label="Remove one Bathroom">−</button>
+              <output data-count="bathroom" aria-live="polite">1</output>
+              <button type="button" data-step="bathroom" data-dir="1" aria-label="Add one Bathroom">+</button>
+            </div>
+          </li><li>
+            <div><strong>Kitchen</strong><span>$40.00 each · Appliances, dishes, and the floor.</span></div>
+            <div class="stepper">
+              <button type="button" data-step="kitchen" data-dir="-1" aria-label="Remove one Kitchen">−</button>
+              <output data-count="kitchen" aria-live="polite">1</output>
+              <button type="button" data-step="kitchen" data-dir="1" aria-label="Add one Kitchen">+</button>
+            </div>
+          </li><li>
+            <div><strong>Living room</strong><span>$15.00 each · Dust, vacuum, and reset.</span></div>
+            <div class="stepper">
+              <button type="button" data-step="living" data-dir="-1" aria-label="Remove one Living room">−</button>
+              <output data-count="living" aria-live="polite">1</output>
+              <button type="button" data-step="living" data-dir="1" aria-label="Add one Living room">+</button>
+            </div>
+          </li><li>
+            <div><strong>Hallway</strong><span>$10.00 each · Floor and the shoe shelf.</span></div>
+            <div class="stepper">
+              <button type="button" data-step="hallway" data-dir="-1" aria-label="Remove one Hallway">−</button>
+              <output data-count="hallway" aria-live="polite">0</output>
+              <button type="button" data-step="hallway" data-dir="1" aria-label="Add one Hallway">+</button>
+            </div>
+          </li><li>
+            <div><strong>Bedroom</strong><span>$100.00 each · Deep clean and organizing.</span></div>
+            <div class="stepper">
+              <button type="button" data-step="bedroom" data-dir="-1" aria-label="Remove one Bedroom">−</button>
+              <output data-count="bedroom" aria-live="polite">0</output>
+              <button type="button" data-step="bedroom" data-dir="1" aria-label="Add one Bedroom">+</button>
+            </div>
+          </li></ul>
+        <div class="totalRow"><span>Estimated total</span><strong data-total>$80.00</strong></div>
+        <a class="calcBook" href="#book-demo" data-demo="book">Book an appointment</a>
+      </div>
+      <section class="when">
+        <div class="whenHead"><h3>Pick a date</h3><p data-slot-note>Sample times in New York.</p></div>
+        <div class="days" data-days></div>
+        <div class="times" data-times></div>
+        <a class="go" id="go-label" href="#book-demo" data-demo="book">Book an appointment · $80.00</a>
+      </section>
+      <section class="how">
+        <h3>How it works</h3>
+        <ol>
+          <li>Set the rooms. The total updates as you tap.</li>
+          <li>Choose a sample New York time. Sundays are off.</li>
+          <li>Hold the demo. A real visit is confirmed by Andrea-Paige Lewis, with invoice KIP-2026-###.</li>
+        </ol>
+      </section>
+      <div class="carousel book" data-carousel>
+        <div class="carouselBar">
+          <p>Kind words</p>
+          <div>
+            <button type="button" data-move="-1" aria-label="Previous review">←</button>
+            <button type="button" data-move="1" aria-label="Next review">→</button>
+          </div>
+        </div>
+        <div class="track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Client notes"><figure class="card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“She treated the apartment like it was her own. The bedroom organize was worth every dollar.”</blockquote>
+            <figcaption>Jordan<span>Bed-Stuy</span></figcaption>
+          </figure><figure class="card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“On time, careful in the kitchen, and the place actually smelled clean.”</blockquote>
+            <figcaption>Camille<span>Crown Heights</span></figcaption>
+          </figure><figure class="card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>“Detail oriented is not a slogan. The microwave, the shoe shelf, the baseboards. Done.”</blockquote>
+            <figcaption>Andre<span>Flatbush</span></figcaption>
+          </figure></div>
+        <p class="sampleNote">Sample notes for the layout. Real client reviews replace these before the public launch.</p>
+        <div class="dots"><button type="button" data-dot="0" aria-label="Show review 1" aria-current="true"></button><button type="button" data-dot="1" aria-label="Show review 2"></button><button type="button" data-dot="2" aria-label="Show review 3"></button></div>
+      </div>
+      <footer class="footer">
+        <p>Andrea-Paige Lewis · Brooklyn, New York</p>
+        <p><a href="tel:+13476146606">(347) 614-6606</a> · <a href="tel:+19179958329">(917) 995-8329</a></p>
+        <p><a href="mailto:KeepItPushinCleaningServices@gmail.com">KeepItPushinCleaningServices@gmail.com</a></p>
+        <p>Venmo <a href="https://venmo.com/u/KeepItPushinCleaning">@KeepItPushinCleaning</a></p>
+        <p class="concepts">Designs <a href="../glow/">Glow</a> · <a href="../atelier/">Atelier</a> · <a href="../book/" aria-current="page">Book</a></p>
+      </footer>
+    </main>
+    <div class="sticky book" data-sticky>
+      <div><small>Book now</small><strong data-total>$80.00</strong></div>
+      <a href="#book-demo" data-demo="book">Book an appointment</a>
+    </div>
+  </div>
+<dialog class="demo" id="book-demo" aria-labelledby="demo-title">
+    <div class="sheet" id="demo-form">
+      <p class="demoKicker">Design demo</p>
+      <h2 id="demo-title">Hold a sample time</h2>
+      <p class="demoLead" id="demo-lead">The total and the New York time stay on this page. Nothing is saved and nothing is charged.</p>
+      <ul class="demoLines" id="demo-lines"></ul>
+      <p class="demoTotal"><span>Estimated total</span><strong data-total>$80.00</strong></p>
+      <p class="demoNote" data-slot-note>Sample times in New York. Sundays are off.</p>
+      <div class="demoDays" data-days></div>
+      <div class="demoTimes" data-times></div>
+      <div class="demoActions">
+        <button type="button" class="demoGhost" data-close>Close</button>
+        <button type="button" class="demoHold" id="demo-hold">Hold this sample time</button>
+      </div>
+      <p class="demoFine">Sample times are for the layout. Andrea-Paige Lewis confirms a real appointment from the working desk.</p>
+    </div>
+    <div class="sheet demoDone" id="demo-done" hidden>
+      <p class="demoKicker">Sample hold</p>
+      <h2>You're set on this preview.</h2>
+      <p id="demo-summary"></p>
+      <p>Nothing was saved and nothing was charged. This is the design demo, not a booked visit.</p>
+      <div class="demoActions"><button type="button" class="demoHold" data-close>Close</button></div>
+    </div>
+  </dialog>
+<script src="../js/demo.js"></script>
+</body>
+</html>
