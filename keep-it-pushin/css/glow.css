@@ -147,17 +147,17 @@
 .steps h3 { margin: 4px 0; }
 .steps p { margin: 0; color: #c5d0ea; }
 .close { text-align: center; padding: 20px 20px 48px; }
-.motto {
+.badge {
+  display: block;
+  width: min(240px, 62vw);
+  height: auto;
   margin: 0 auto 16px;
-  font-family: "Syne", sans-serif;
-  font-weight: 800;
-  font-size: clamp(1.45rem, 6.4vw, 3.1rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  color: #7af3ff;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
-.motto span { display: block; white-space: nowrap; }
-.motto span:first-child { color: white; }
 .footer {
   padding: 28px 20px 40px;
   display: grid;
