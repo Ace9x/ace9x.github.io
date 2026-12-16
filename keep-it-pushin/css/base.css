@@ -4,9 +4,9 @@
   --cyan: #7af3ff;
   --ink: #07101f;
   --paper: #f4f6fb;
-  --font: var(--font-outfit), "Outfit", "Avenir Next", sans-serif;
-  --display: var(--font-syne), "Syne", sans-serif;
-  --serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font: "Outfit", "Avenir Next", sans-serif;
+  --display: "Syne", sans-serif;
+  --serif: "Fraunces", Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -18,7 +18,7 @@ body {
   color: white;
   text-rendering: optimizeLegibility;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
