@@ -15,7 +15,7 @@
 }
 .header { position: sticky; top: 0; background: rgba(246, 247, 251, 0.92); backdrop-filter: blur(12px); z-index: 10; border-bottom: 1px solid rgba(20, 70, 216, 0.1); min-height: 68px; }
 .logoLink { display: flex; align-items: center; line-height: 0; min-width: 0; }
-.header .logo { height: 54px; width: auto; max-width: 46vw; background: none; }
+.header .logo { height: 40px; width: auto; max-width: none; background: none; }
 .google {
   min-height: 44px;
   display: inline-flex;
@@ -95,22 +95,22 @@
 .steps h3 { margin: 0 0 6px; }
 .steps p { margin: 0; color: #44516e; }
 .close { padding: 10px 20px 48px; }
-.footer { align-items: end; border-top: 1px solid rgba(20, 24, 43, 0.1); }
-.footer img { width: min(220px, 64vw); height: auto; background: none; }
+.footer { align-items: end; flex-wrap: wrap; border-top: 1px solid rgba(20, 24, 43, 0.1); }
+.footer img { flex: 0 0 auto; width: min(220px, 70vw); height: auto; background: none; }
 .footer p { margin: 4px 0; color: #44516e; }
-@media (max-width: 420px) {
-  .header { padding: 8px 12px; gap: 8px; }
-  .header .logo { height: 48px; max-width: 40vw; }
-  .google { font-size: 0.78rem; padding: 0 10px 0 8px; gap: 6px; }
+@media (max-width: 430px) {
+  .header { padding: 8px 10px; gap: 6px; }
+  .header .logo { height: 40px; }
+  .google { font-size: 0.72rem; padding: 0 8px 0 6px; gap: 4px; min-height: 40px; }
 }
 @media (min-width: 980px) {
   .page { padding-bottom: 0; }
   .header, .footer, .section, .close { padding-left: 56px; padding-right: 56px; }
-  .header .logo { height: 62px; max-width: none; }
+  .header .logo { height: 48px; }
   .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 28px 56px 12px; min-height: 0; }
   .portrait { transform: none; }
   .portrait img { width: min(460px, 100%); box-shadow: none; filter: drop-shadow(0 22px 36px rgba(20, 70, 216, 0.2)); }
-  .portrait figcaption { text-align: left; grid-template-columns: auto 1fr; align-items: end; }
+  .portrait figcaption { text-align: center; }
   .columns { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .section { padding-top: 96px; padding-bottom: 40px; }

@@ -12,7 +12,7 @@
 .brand { display: none; }
 .main { padding: 16px 16px 32px; min-width: 0; max-width: 100%; }
 .mobileBar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.mobileBar img { width: auto; height: 46px; max-width: 42vw; border-radius: 0; object-fit: contain; background: none; }
+.mobileBar img { width: auto; height: 40px; max-width: none; border-radius: 0; object-fit: contain; background: none; }
 .mobileBar a { gap: 6px; }
 .mobileBar strong, .mobileBar span { display: block; }
 .mobileBar span { color: #51607e; font-size: 0.85rem; }
@@ -79,7 +79,7 @@
     position: sticky;
     top: 0;
   }
-  .logo { width: 210px; height: auto; background: none; }
+  .logo { width: 220px; height: auto; background: none; }
   .brand h1 { font-size: 2.6rem; letter-spacing: -0.04em; margin: 0; line-height: 0.95; }
   .google {
     display: inline-flex;
