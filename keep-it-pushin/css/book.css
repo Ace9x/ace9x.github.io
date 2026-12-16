@@ -68,6 +68,7 @@
   text-align: center;
 }
 .how ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.how p { margin: 8px 0 0; color: #51607e; line-height: 1.45; }
 .footer p { margin: 4px 0; }
 @media (min-width: 980px) {
   .page { grid-template-columns: 380px minmax(0, 1fr); padding-bottom: 0; }

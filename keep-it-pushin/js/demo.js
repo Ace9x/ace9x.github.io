@@ -1,10 +1,10 @@
 (function () {
   const SERVICES = [
-    { slug: "bathroom", name: "Bathroom", cents: 2500, max: 6 },
-    { slug: "kitchen", name: "Kitchen", cents: 4000, max: 3 },
-    { slug: "living", name: "Living room", cents: 1500, max: 6 },
-    { slug: "hallway", name: "Hallway", cents: 1000, max: 4 },
-    { slug: "bedroom", name: "Bedroom", cents: 10000, max: 4 },
+    { slug: "bathroom", name: "Bathroom", low: 2500, high: 5000, max: 6 },
+    { slug: "kitchen", name: "Kitchen", low: 4000, high: 5000, max: 3 },
+    { slug: "living", name: "Living room", low: 1500, high: 2000, max: 6 },
+    { slug: "hallway", name: "Hallway", low: 1000, high: 1000, max: 4 },
+    { slug: "bedroom", name: "Bedroom", low: 4000, high: 10000, max: 4 },
   ];
   const PRESETS = {
     refresh: { bathroom: 1, kitchen: 1, living: 1, hallway: 0, bedroom: 0 },
@@ -21,8 +21,18 @@
   function money(cents) {
     return (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
   }
-  function quote() {
-    return SERVICES.reduce((sum, service) => sum + qty[service.slug] * service.cents, 0);
+  function quoteRange() {
+    return SERVICES.reduce(
+      (sum, service) => ({
+        low: sum.low + qty[service.slug] * service.low,
+        high: sum.high + qty[service.slug] * service.high,
+      }),
+      { low: 0, high: 0 },
+    );
+  }
+  function rangeText(low, high) {
+    const label = money(low);
+    return low === high ? label : `${label}–${money(high)}`;
   }
   function nyOffsetMinutes(date) {
     const part = new Intl.DateTimeFormat("en-US", {
@@ -88,7 +98,7 @@
     return { key: ymdKey(parts), parts, sunday: parts.wd === "Sun" };
   });
   const state = { day: days[0].key, slot: null };
-  let shown = quote();
+  let shown = quoteRange().low;
   let frame = 0;
 
   function slotsFor(day) {
@@ -107,35 +117,20 @@
       .join(", ");
   }
 
-  function paintTotals(next) {
+  function paintTotals() {
+    const next = quoteRange();
+    const label = rangeText(next.low, next.high);
     document.querySelectorAll("[data-total]").forEach((node) => {
-      node.textContent = money(next);
-      node.classList.toggle("pop", next !== shown);
+      node.textContent = label;
     });
     const go = document.getElementById("go-label");
     if (go) {
       const picked = state.slot ? when(new Date(state.slot)) : "an appointment";
-      go.textContent = `Book ${picked}${next > 0 ? ` · ${money(next)}` : ""}`;
+      go.textContent = `Book ${picked}${next.high > 0 ? ` · ${label}` : ""}`;
     }
   }
-  function animateTo(value) {
-    if (reduce) {
-      shown = value;
-      paintTotals(value);
-      return;
-    }
-    const start = shown;
-    const began = performance.now();
-    cancelAnimationFrame(frame);
-    const tick = (now) => {
-      const progress = Math.min(1, (now - began) / 480);
-      const eased = 1 - (1 - progress) ** 3;
-      const current = Math.round(start + (value - start) * eased);
-      paintTotals(current);
-      if (progress < 1) frame = requestAnimationFrame(tick);
-      else shown = value;
-    };
-    frame = requestAnimationFrame(tick);
+  function animateTo() {
+    paintTotals();
   }
   function paintCounts() {
     SERVICES.forEach((service) => {
@@ -148,14 +143,15 @@
       const chosen = SERVICES.filter((service) => qty[service.slug] > 0);
       lines.innerHTML = chosen.length
         ? chosen
-            .map(
-              (service) =>
-                `<li><span>${qty[service.slug]} × ${service.name}</span><span>${money(qty[service.slug] * service.cents)}</span></li>`,
-            )
+            .map((service) => {
+              const low = qty[service.slug] * service.low;
+              const high = qty[service.slug] * service.high;
+              return `<li><span>${qty[service.slug]} × ${service.name}</span><span>${rangeText(low, high)}</span></li>`;
+            })
             .join("")
         : "<li><span>No rooms yet</span><span>$0.00</span></li>";
     }
-    animateTo(quote());
+    animateTo();
   }
 
   function buildDays() {
