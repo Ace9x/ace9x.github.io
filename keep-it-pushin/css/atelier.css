@@ -64,15 +64,26 @@
 }
 .primary:hover { box-shadow: 0 12px 30px rgba(20, 70, 216, 0.28); }
 .actions a:last-child { color: #1446d8; }
-.portrait { margin: 4px 0 0; display: grid; justify-items: center; gap: 8px; }
-.portrait img {
-  width: min(300px, 84vw);
-  height: auto;
-  border-radius: 28px;
-  background: white;
-  box-shadow: 0 18px 40px rgba(20, 70, 216, 0.16);
+.owner { margin: 28px auto 0; width: min(100%, 420px); display: grid; justify-items: center; gap: 14px; }
+.ownerFrame {
+  width: 100%;
+  padding: 2px;
+  border-radius: 26px;
+  background: linear-gradient(155deg, #7af3ff, #1446d8 48%, #0b2f9e);
+  box-shadow: 0 18px 42px rgba(20, 70, 216, 0.28);
 }
-.portrait figcaption { display: grid; gap: 2px; padding: 2px 2px 0; font-size: 0.92rem; color: #51607e; text-align: center; }
+.ownerFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 24px;
+  background: #f4f7ff;
+}
+.owner figcaption { margin: 0; display: grid; gap: 2px; text-align: center; color: #51607e; font-size: 0.95rem; }
+.owner figcaption strong { font-family: "Fraunces", Georgia, serif; font-weight: 520; font-size: 1.35rem; color: #141a2e; }
 .section { padding: 48px 20px; }
 .intro h2, .close h2 {
   font-family: var(--serif);
@@ -109,9 +120,7 @@
   .header, .footer, .section, .close { padding-left: 56px; padding-right: 56px; }
   .header .logo { height: 48px; }
   .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 28px 56px 12px; min-height: 0; }
-  .portrait { transform: none; }
-  .portrait img { width: min(460px, 100%); border-radius: 32px; box-shadow: 0 22px 48px rgba(20, 70, 216, 0.16); }
-  .portrait figcaption { text-align: center; }
+  .owner { margin: 0; width: min(100%, 440px); justify-self: end; }
   .columns { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .section { padding-top: 96px; padding-bottom: 40px; }

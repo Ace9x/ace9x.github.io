@@ -12,7 +12,7 @@
 <link rel="preload" href="../assets/fonts/outfit-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../brand/logo-horizontal-on-dark.png" as="image">
 <link rel="preload" href="../assets/fonts/syne-normal-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/team-800.webp" as="image">
+<link rel="preload" href="../brand/ceo-portrait.webp" as="image">
 <link rel="stylesheet" href="../css/fonts-sans.css">
 
 <link rel="stylesheet" href="../css/base.css">
@@ -46,9 +46,15 @@
           </div>
           <p class="trust">Professional. Reliable. Detail Oriented.</p>
         </div>
-        <div class="heroArt">
-          <img src="../assets/team-800.webp" srcset="../assets/team-800.webp 800w, ../assets/team-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 46vw" width="800" height="533" alt="Andrea-Paige Lewis and the Keep It Pushin crew in Brooklyn" fetchpriority="high" decoding="async">
-        </div>
+        <figure class="owner">
+          <div class="ownerFrame">
+            <picture>
+              <source srcset="../brand/ceo-portrait.webp" type="image/webp">
+              <img src="../brand/ceo-portrait.jpg" width="864" height="1152" alt="Andrea-Paige Lewis, owner and CEO of Keep It Pushin Cleaning Services" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+          <figcaption><strong>Meet the owner</strong><span>CEO of Keep It Pushin Cleaning Services</span></figcaption>
+        </figure>
         <svg class="skyline" viewBox="0 0 1200 120" aria-hidden="true"><path fill="currentColor" d="M0 120V78h40V50h28v28h30V36h18v14h22V22h26v56h34V40h20v38h48V18h16v22h24V44h30v34h40V30h22v48h36V52h18v26h26V12h14v40h20v26h60V64h24v14h30V40h16v38h80V70h40V48h22v30h90V80H0z"/></svg>
       </section>
       <div class="marquee" aria-hidden="true"><div><span>Get It CLEANED and Keep It PUSHIN! · We don't just clean, we care! · Professional. Reliable. Detail Oriented. · </span><span>Get It CLEANED and Keep It PUSHIN! · We don't just clean, we care! · Professional. Reliable. Detail Oriented. · </span></div></div>
@@ -141,7 +147,7 @@
         <div class="dots"><button type="button" data-dot="0" aria-label="Show review 1" aria-current="true"></button><button type="button" data-dot="1" aria-label="Show review 2"></button><button type="button" data-dot="2" aria-label="Show review 3"></button></div>
       </div></section></div>
       <section class="close">
-        <img src="../assets/badge.webp" width="254" height="240" alt="Clean Spaces, Happier Places" loading="lazy" decoding="async">
+        <p class="motto"><span>Clean Spaces,</span><span>Happier Places</span></p>
         <h2>We don't just clean, we care!</h2>
         <a class="primary" href="#book-demo" data-demo="book">Book an appointment</a>
       </section>
