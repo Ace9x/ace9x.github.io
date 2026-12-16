@@ -307,26 +307,28 @@
   }
 
   document.querySelectorAll(".reveal").forEach((node) => {
-    if (reduce) {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92 && rect.bottom > 24) {
       node.classList.add("in");
       return;
     }
+    node.classList.add("pending");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            node.classList.add("in");
-            observer.disconnect();
-          }
+          if (!entry.isIntersecting) return;
+          node.classList.add("in");
+          observer.disconnect();
         });
       },
-      { threshold: 0.18 },
+      { threshold: 0.12 },
     );
     observer.observe(node);
   });
   window.setTimeout(() => {
-    document.querySelectorAll(".reveal:not(.in)").forEach((node) => node.classList.add("in"));
-  }, 1800);
+    document.querySelectorAll(".reveal.pending:not(.in)").forEach((node) => node.classList.add("in"));
+  }, 1600);
 
   document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const track = carousel.querySelector(".track");

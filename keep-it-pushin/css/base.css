@@ -49,12 +49,13 @@ button { cursor: pointer; }
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.reveal { opacity: 0; transform: translateY(18px); }
-.reveal.in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.reveal { opacity: 1; transform: none; }
+.reveal.pending { opacity: 0; transform: translateY(18px); }
+.reveal.pending.in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .reveal.in { opacity: 1; transform: none; animation: none; }
+  .reveal, .reveal.pending, .reveal.in { opacity: 1; transform: none; animation: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
