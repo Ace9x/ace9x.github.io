@@ -10,9 +10,9 @@
   width: 100%;
 }
 .brand { display: none; }
-.main { padding: 16px 16px 32px; min-width: 0; max-width: 100%; }
-.mobileBar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.mobileBar img { width: auto; height: 40px; max-width: none; border-radius: 0; object-fit: contain; background: none; }
+.main { padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 32px; min-width: 0; max-width: 100%; }
+.mobileBar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; min-height: 56px; }
+.mobileBar img { width: auto; height: 44px; max-width: none; border-radius: 0; object-fit: contain; background: none; }
 .mobileBar a { gap: 6px; }
 .mobileBar strong, .mobileBar span { display: block; }
 .mobileBar span { color: #51607e; font-size: 0.85rem; }

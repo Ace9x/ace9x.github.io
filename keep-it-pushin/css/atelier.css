@@ -11,11 +11,13 @@
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  padding: 10px 16px;
+  padding: 14px 14px 12px;
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
 }
-.header { position: sticky; top: 0; background: rgba(246, 247, 251, 0.92); backdrop-filter: blur(12px); z-index: 10; border-bottom: 1px solid rgba(20, 70, 216, 0.1); min-height: 68px; }
+.header { position: sticky; top: 0; background: rgba(246, 247, 251, 0.92); backdrop-filter: blur(12px); z-index: 10; border-bottom: 1px solid rgba(20, 70, 216, 0.1); min-height: 72px; padding-top: calc(env(safe-area-inset-top, 0px) + 16px); }
 .logoLink { display: flex; align-items: center; line-height: 0; min-width: 0; }
-.header .logo { height: 40px; width: auto; max-width: none; background: none; }
+.header .logo { height: 44px; width: auto; max-width: none; background: none; }
 .google {
   min-height: 44px;
   display: inline-flex;
@@ -66,9 +68,9 @@
 .portrait img {
   width: min(300px, 84vw);
   height: auto;
-  border-radius: 0;
-  background: transparent;
-  filter: drop-shadow(0 18px 28px rgba(20, 70, 216, 0.22));
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 18px 40px rgba(20, 70, 216, 0.16);
 }
 .portrait figcaption { display: grid; gap: 2px; padding: 2px 2px 0; font-size: 0.92rem; color: #51607e; text-align: center; }
 .section { padding: 48px 20px; }
@@ -99,8 +101,7 @@
 .footer img { flex: 0 0 auto; width: min(220px, 70vw); height: auto; background: none; }
 .footer p { margin: 4px 0; color: #44516e; }
 @media (max-width: 430px) {
-  .header { padding: 8px 10px; gap: 6px; }
-  .header .logo { height: 40px; }
+  .header { gap: 8px; }
   .google { font-size: 0.72rem; padding: 0 8px 0 6px; gap: 4px; min-height: 40px; }
 }
 @media (min-width: 980px) {
@@ -109,7 +110,7 @@
   .header .logo { height: 48px; }
   .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 28px 56px 12px; min-height: 0; }
   .portrait { transform: none; }
-  .portrait img { width: min(460px, 100%); box-shadow: none; filter: drop-shadow(0 22px 36px rgba(20, 70, 216, 0.2)); }
+  .portrait img { width: min(460px, 100%); border-radius: 32px; box-shadow: 0 22px 48px rgba(20, 70, 216, 0.16); }
   .portrait figcaption { text-align: center; }
   .columns { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
   .steps { grid-template-columns: repeat(4, 1fr); }
