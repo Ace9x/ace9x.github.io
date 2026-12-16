@@ -32,7 +32,7 @@
   backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(122, 243, 255, 0.16);
 }
-.logoLink img { width: min(168px, 42vw); height: auto; }
+.logoLink img { width: auto; height: 54px; max-width: 46vw; background: none; }
 .header nav { display: flex; align-items: center; gap: 8px; }
 .header nav > a:not(.google) { display: none; text-decoration: none; color: #d5def5; }
 .google {
@@ -134,12 +134,13 @@
   gap: 12px;
   border-top: 1px solid rgba(122, 243, 255, 0.16);
 }
-.footer img { width: 180px; }
+.footer img { width: auto; height: 64px; background: none; }
 .footer p { margin: 4px 0; color: #c5d0ea; }
 .fine { font-size: 0.8rem; }
 @media (min-width: 900px) {
   .page { padding-bottom: 0; }
   .header { padding: 12px 40px; }
+  .logoLink img { height: 64px; max-width: none; }
   .header nav > a:not(.google) { display: inline; }
   .hero {
     display: grid;
