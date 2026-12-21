@@ -134,6 +134,9 @@
       document.querySelectorAll(`[data-count="${service.slug}"]`).forEach((node) => {
         node.textContent = String(qty[service.slug]);
       });
+      document.querySelectorAll(`[data-room="${service.slug}"]`).forEach((node) => {
+        node.classList.toggle("isOn", qty[service.slug] > 0);
+      });
     });
     const lines = document.getElementById("demo-lines");
     if (lines) {
