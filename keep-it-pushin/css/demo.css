@@ -1,4 +1,5 @@
 body.light { background: #f6f7fb; color: #141a2e; color-scheme: light; }
+body.light :focus-visible { outline-color: #1446d8; }
 body.bookish { background: #eef2ff; color: #10182e; color-scheme: light; }
 html { overflow-x: clip; }
 

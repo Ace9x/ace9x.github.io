@@ -67,29 +67,31 @@
 }
 
 .glow {
-  background: linear-gradient(180deg, rgba(20, 70, 216, 0.28), rgba(8, 14, 32, 0.8));
-  border: 1px solid rgba(122, 243, 255, 0.35);
-  box-shadow: 0 0 0 1px rgba(20, 70, 216, 0.4), 0 20px 80px rgba(20, 70, 216, 0.25);
-  color: white;
+  background: #ffffff;
+  border: 1px solid rgba(20, 70, 216, 0.16);
+  box-shadow: 0 16px 40px rgba(20, 40, 90, 0.08);
+  color: #141a2e;
 }
-.glow .kicker { color: #7af3ff; }
-.glow .rows li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.glow .rows span { color: #c9d4ef; }
+.glow .kicker { color: #1446d8; }
+.glow .rows li { border-top: 1px solid rgba(20, 70, 216, 0.12); }
+.glow .rows span { color: #51607e; }
 .glow .presets button, .glow .stepper button, .glow .carouselBar button {
-  background: rgba(255, 255, 255, 0.08);
-  color: white;
-  border: 1px solid rgba(122, 243, 255, 0.35);
+  background: #ffffff;
+  color: #1446d8;
+  border: 1px solid #1446d8;
 }
 .glow .presets button:hover, .glow .stepper button:hover, .glow .calcBook:hover {
-  box-shadow: 0 0 24px rgba(122, 243, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(122, 243, 255, 0.45);
 }
 .glow .stepper button:active { transform: scale(0.94); }
-.glow .totalRow strong { color: #7af3ff; text-shadow: 0 0 24px rgba(122, 243, 255, 0.45); }
+.glow .totalRow strong { color: #1446d8; }
 .glow .calcBook { background: #1446d8; color: white; }
 .glow.carousel .card {
-  background: rgba(8, 12, 28, 0.72);
-  border: 1px solid rgba(122, 243, 255, 0.28);
+  background: #ffffff;
+  border: 1px solid rgba(20, 70, 216, 0.14);
+  color: #141a2e;
 }
+.glow .sampleNote, .glow.carousel .sampleNote { color: #51607e; }
 
 .atelier {
   background: white;
@@ -155,7 +157,7 @@
 .card blockquote { margin: 10px 0; font-size: 1.12rem; line-height: 1.45; }
 .card figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; }
 .stars { letter-spacing: 0.12em; color: #1446d8; }
-.glow .stars { color: #7af3ff; }
+.glow .stars { color: #1446d8; }
 .sampleNote { margin: 8px 0 0; font-size: 0.82rem; color: #8ea0c8; }
 .dots { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
 .dots button {
