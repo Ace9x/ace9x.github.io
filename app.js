@@ -27,15 +27,19 @@ document.querySelectorAll('[data-project]').forEach(a=>a.addEventListener('click
       if(!nav.classList.contains('open')) return;
       if(nav.contains(e.target)) return;
       setOpen(false);
+      requestAnimationFrame(()=>menuBtn.focus());
     });
   }
 
   const links=[...document.querySelectorAll('.nav nav a[href^="#"]')];
   const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   function markCurrent(){
-    const y=window.scrollY+90;
+    const y=window.scrollY+160;
     let current=null;
-    sections.forEach(sec=>{ if(sec.offsetTop<=y) current=sec; });
+    sections.forEach(sec=>{
+      const top=sec.getBoundingClientRect().top+window.scrollY;
+      if(top<=y) current=sec;
+    });
     if(window.scrollY<40) current=null;
     links.forEach(a=>{
       const on=current&&a.getAttribute('href')==='#'+current.id;
