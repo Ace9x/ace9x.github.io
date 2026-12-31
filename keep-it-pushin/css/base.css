@@ -38,8 +38,8 @@ button { cursor: pointer; }
 .skip:focus { top: 12px; }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(18px); }
+  to { transform: none; }
 }
 @keyframes twinkle {
   0%, 100% { opacity: 0.2; transform: scale(0.7); }
@@ -50,7 +50,7 @@ button { cursor: pointer; }
   to { transform: translateX(-50%); }
 }
 .reveal { opacity: 1; transform: none; }
-.reveal.pending { opacity: 0; transform: translateY(18px); }
+.reveal.pending { opacity: 1; transform: translateY(18px); }
 .reveal.pending.in { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -17,6 +17,9 @@ body.legal {
   padding: 12px 0 18px;
 }
 .legalHeader img { height: 42px; width: auto; max-width: min(240px, 62vw); }
+@media (min-width: 900px) {
+  .legalHeader img { height: 50px; max-width: 280px; }
+}
 .legalHeader a.homeLink { font-weight: 800; color: #1d4ed8; text-decoration: none; }
 .legalPage h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.04em; margin: 8px 0 8px; }
 .legalPage h2 { margin: 28px 0 8px; font-size: 1.25rem; }
