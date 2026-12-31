@@ -108,7 +108,7 @@
 .photoThumb img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; display: block; background: #dbe4f5; }
 .photoThumb button {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   margin-top: 4px;
   border: 0;
   border-radius: 10px;
@@ -118,6 +118,20 @@
 }
 .photoNote { margin: 10px 0 0; }
 .footer p { margin: 4px 0; }
+.footer a { overflow-wrap: anywhere; word-break: break-word; position: relative; }
+.footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+.mobileBar a[data-demo="signin"] { white-space: nowrap; }
+@media (max-width: 320px) {
+  .mobileBar a[data-demo="signin"] { padding: 0 8px; }
+}
 @media (min-width: 980px) {
   .page { grid-template-columns: 380px minmax(0, 1fr); padding-bottom: 0; }
   .brand {

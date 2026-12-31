@@ -67,6 +67,18 @@ input, select, textarea {
   background: white;
   color: var(--ink);
 }
+#login-email {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 0.78rem;
+  letter-spacing: -0.03em;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+@media (max-width: 360px) {
+  #login-email { font-size: 0.64rem; letter-spacing: -0.04em; padding-left: 6px; padding-right: 6px; }
+}
 textarea { min-height: 84px; }
 button, .button {
   min-height: 48px;

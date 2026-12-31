@@ -277,7 +277,7 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   border: 1px solid rgba(29, 78, 216, 0.1);
   box-shadow: 0 14px 32px rgba(15, 40, 90, 0.07);
 }
-.steps span {
+.steps li > span {
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -455,4 +455,30 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
 }
 @media (prefers-reduced-motion: reduce) {
   .primary, .ghost, .calcBook, .tile { transition: none; }
+}
+html { scroll-padding-top: 81px; }
+#top, #menu, #how, #words { scroll-margin-top: 81px; }
+.footer a { overflow-wrap: anywhere; word-break: break-word; position: relative; }
+.footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+@media (min-width: 900px) {
+  html { scroll-padding-top: 86px; }
+  #top, #menu, #how, #words { scroll-margin-top: 86px; }
+  .header nav > a:not(.google) { position: relative; }
+  .header nav > a:not(.google)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
 }
