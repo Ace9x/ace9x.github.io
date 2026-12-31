@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  a { color: #1d4ed8; overflow-wrap: anywhere; }
+</style>
+<script>
+  (function () {
+    var path = location.pathname || "";
+    if (path.indexOf("/keep-it-pushin/") === 0 || path === "/keep-it-pushin") {
+      location.replace("/keep-it-pushin/404.html");
+    }
+  })();
+</script>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>That address is not on this site.</p>
+  <p><a href="/">Go to the homepage</a></p>
+  <p id="kip-missing">Looking for Keep It Pushin? <a href="/keep-it-pushin/404.html">Open the Keep It Pushin not-found page</a>.</p>
+  <script>
+    (function () {
+      var path = location.pathname || "";
+      var kip = path.indexOf("/keep-it-pushin/") === 0 || path === "/keep-it-pushin";
+      var note = document.getElementById("kip-missing");
+      if (note && !kip) note.hidden = true;
+    })();
+  </script>
+  <noscript>
+    <p>If you were looking for Keep It Pushin, open <a href="/keep-it-pushin/404.html">the Keep It Pushin not-found page</a>.</p>
+  </noscript>
+</main>
+</body>
+</html>

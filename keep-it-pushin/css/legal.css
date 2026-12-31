@@ -22,3 +22,16 @@ body.legal {
 .legalMeta { color: #3d4d6b; }
 .legalFooter { margin-top: 36px; padding-top: 16px; border-top: 1px solid rgba(29,78,216,.12); }
 .legalFooter p { margin: 6px 0; }
+.legalPage a[href^="mailto:"], .legalPage p { overflow-wrap: anywhere; }
+.legalFooter a, .legalHeader a.homeLink {
+  position: relative;
+}
+.legalFooter a::after, .legalHeader a.homeLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
