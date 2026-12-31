@@ -424,7 +424,18 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
   .google { font-size: 0.78rem; padding: 0 10px; }
   .googleFull { display: none; }
   .googleShort { display: inline; }
-  .logoLink img { max-height: 56px; max-width: min(278px, 70vw); }
+  .logoLink {
+    flex: 0 0 auto;
+    overflow: hidden;
+    margin-right: 12px;
+    width: calc(56px * 249 / 129);
+  }
+  .logoLink img {
+    height: 56px;
+    width: auto;
+    max-height: 56px;
+    max-width: none;
+  }
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
 }
