@@ -20,7 +20,7 @@
 <link rel="preload" href="../assets/fonts/plus-jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../brand/logo-horizontal-header.webp" as="image">
 <link rel="preload" href="../brand/ceo-cutout-800.webp" as="image" media="(max-width: 899px)">
-<link rel="preload" href="../brand/ceo-cutout-960.webp" as="image" media="(min-width: 900px)">
+<link rel="preload" as="image" type="image/webp" imagesrcset="../brand/ceo-cutout-800.webp 800w, ../brand/ceo-cutout-960.webp 960w, ../brand/ceo-cutout.webp 1728w" imagesizes="480px" media="(min-width: 900px)">
 <link rel="stylesheet" href="../css/fonts-editorial.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/interactive.css">
@@ -238,10 +238,12 @@
     <div class="bookFields">
       <label>Name <input name="name" autocomplete="name" required></label>
       <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
       <label>Service address <input name="address" autocomplete="street-address" required></label>
       <label>Notes <textarea name="notes" rows="3" placeholder="Pets, entry notes, or a spot that needs extra care"></textarea></label>
       <label class="smsOpt"><input type="checkbox" name="sms" value="yes"> Text me about this appointment. Message and data rates may apply. Reply STOP to opt out.</label>
     </div>
+    <p class="demoNote">Photos can be added on the booking page or texted with this summary.</p>
     <p class="consentLine">By booking you agree to the <a href="../terms/">Terms and booking policy</a> and <a href="../privacy/">Privacy Policy</a>.</p>
     <div class="demoActions">
       <button type="button" class="demoGhost" data-close>Close</button>
@@ -261,8 +263,9 @@
   </div>
   <div class="sheet demoDone" id="demo-done" hidden>
     <p class="demoKicker">Request ready</p>
-    <h2>Send the request, then hold the slot.</h2>
+    <h2 id="demo-done-title" tabindex="-1">Send the request, then hold the slot.</h2>
     <p id="demo-summary"></p>
+    <p id="photo-status" hidden></p>
     <p>If your email app did not open, use the email button. You can text the same summary instead.</p>
     <div class="demoActions">
       <a class="demoHold" id="confirm-email" href="mailto:KeepItPushinCleaningServices@gmail.com">Email the request</a>
@@ -275,6 +278,7 @@
     <div class="demoActions"><button type="button" class="demoHold" data-close>Close</button></div>
   </div>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../js/booking-config.js"></script>
 <script src="../js/demo.js"></script>
 </body>

@@ -450,3 +450,29 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
 @media (prefers-reduced-motion: reduce) {
   .primary, .ghost, .calcBook, .tile { transition: none; }
 }
+html { scroll-padding-top: 81px; }
+#top, #menu, #how, #words { scroll-margin-top: 81px; }
+.footer a { overflow-wrap: anywhere; word-break: break-word; position: relative; }
+.footer a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+@media (min-width: 900px) {
+  html { scroll-padding-top: 86px; }
+  #top, #menu, #how, #words { scroll-margin-top: 86px; }
+  .header nav > a:not(.google) { position: relative; }
+  .header nav > a:not(.google)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
