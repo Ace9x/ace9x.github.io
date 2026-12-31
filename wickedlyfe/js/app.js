@@ -225,22 +225,16 @@ function closeDialog(dialog) {
     if (dialogToken.get(dialog) !== token) return;
     if (dialog.open) dialog.close();
     syncExpanded();
-    if (dialog.id === "menu-dialog") {
-      const menuButton = document.querySelector('[data-open="menu-dialog"]');
-      menuButton?.focus();
-    }
   }, prefersReducedMotion() ? 0 : 260);
 }
 
 function jumpTo(selector) {
-  const menuWasOpen = Boolean(document.getElementById("menu-dialog")?.open);
   document.querySelectorAll("dialog[open]").forEach((dialog) => {
     dialogToken.set(dialog, (dialogToken.get(dialog) || 0) + 1);
     dialog.classList.remove("is-in");
     dialog.close();
   });
   syncExpanded();
-  if (menuWasOpen) document.querySelector('[data-open="menu-dialog"]')?.focus();
   const target = document.querySelector(selector);
   if (!target) return;
   target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
@@ -1073,6 +1067,8 @@ function applyBrand(brand) {
   if (bio && brand.bio) bio.textContent = brand.bio;
   const about = $("#about-bio");
   if (about && brand.bio) about.textContent = brand.bio;
+  const note = $("#about-note");
+  if (note) note.textContent = "Wicked Lyfe is apparel. Sold out pieces stay on the page. In-stock pieces check out on Jim.";
   if (brand.brand_name) {
     document.title = `${brand.brand_name} — Apparel`;
     document.querySelectorAll("[data-brand]").forEach((node) => {
@@ -1278,12 +1274,7 @@ function bind() {
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) closeDialog(dialog);
     });
-    dialog.addEventListener("close", () => {
-      syncExpanded();
-      if (dialog.id === "menu-dialog") {
-        document.querySelector('[data-open="menu-dialog"]')?.focus();
-      }
-    });
+    dialog.addEventListener("close", syncExpanded);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -1305,14 +1296,14 @@ function bind() {
   });
 
   const markSection = () => {
-    const links = [...document.querySelectorAll(".section-nav a, .menu-link")];
-    let currentHref = null;
-    for (const link of document.querySelectorAll(".section-nav a")) {
+    const links = [...document.querySelectorAll(".section-nav a")];
+    let current = null;
+    for (const link of links) {
       const node = document.getElementById(link.getAttribute("href").slice(1));
-      if (node && node.getBoundingClientRect().top <= 140) currentHref = link.getAttribute("href");
+      if (node && node.getBoundingClientRect().top <= 140) current = link;
     }
     links.forEach((link) => {
-      if (currentHref && link.getAttribute("href") === currentHref) link.setAttribute("aria-current", "true");
+      if (link === current) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
   };
