@@ -55,20 +55,65 @@
 }
 .go {
   display: flex;
+  flex-direction: column;
   min-height: 54px;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   border-radius: 999px;
   background: #10182e;
   color: white;
   text-decoration: none;
   font-weight: 750;
   margin-top: 8px;
-  padding: 12px 18px;
+  padding: 10px 14px;
   text-align: center;
+  line-height: 1.15;
+}
+.go span { white-space: nowrap; }
+@media (max-width: 420px) {
+  .go { font-size: 0.92rem; }
+  .mobileBar img { height: 40px; max-width: min(210px, 58vw); }
+  .mobileBar { gap: 12px; }
 }
 .how ol { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .how p { margin: 8px 0 0; color: #51607e; line-height: 1.45; }
+.photoRoot { display: grid; gap: 12px; margin-top: 16px; }
+.photoCard {
+  background: #f5f7ff;
+  border-radius: 16px;
+  padding: 12px;
+}
+.photoHead { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.photoHead span, .photoHint, .photoNote { color: #3d4d6b; font-size: 0.86rem; line-height: 1.4; }
+.photoAdd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #1446d8;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+.photoAdd input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.photoThumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
+.photoThumb { width: 84px; }
+.photoThumb img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; display: block; background: #dbe4f5; }
+.photoThumb button {
+  width: 100%;
+  min-height: 36px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: #10182e;
+  color: white;
+  font-weight: 700;
+}
+.photoNote { margin: 10px 0 0; }
 .footer p { margin: 4px 0; }
 @media (min-width: 980px) {
   .page { grid-template-columns: 380px minmax(0, 1fr); padding-bottom: 0; }

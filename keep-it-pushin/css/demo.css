@@ -1,6 +1,9 @@
 body.light { background: #f6f7fb; color: #141a2e; color-scheme: light; }
 body.light :focus-visible { outline-color: #1446d8; }
 body.bookish { background: #eef2ff; color: #10182e; color-scheme: light; }
+body.bookish .bookFields label, body.bookish .smsOpt, body.bookish .consentLine,
+body.light .bookFields label, body.light .smsOpt, body.light .consentLine { color: #f5f8ff; }
+body.lumen .bookFields label, body.lumen .smsOpt, body.lumen .consentLine { color: #0b1736; }
 html { overflow-x: clip; }
 
 .concepts { font-size: 0.85rem; }
@@ -90,9 +93,53 @@ dialog.demo::backdrop { background: rgba(5, 8, 18, 0.72); }
   color: white;
   border: 0;
   font-weight: 700;
+  white-space: nowrap;
 }
 .demoDone h2 { margin-top: 8px; }
 .demoDone strong { color: #7af3ff; }
+.bookFields { display: grid; gap: 10px; margin: 12px 0; }
+.bookFields label { display: grid; gap: 4px; font-weight: 700; font-size: 0.9rem; }
+.bookFields input, .bookFields textarea {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid #d5deee;
+  background: #fff;
+  color: #0b1736;
+  padding: 10px 12px;
+}
+.bookFields textarea { min-height: 84px; resize: vertical; }
+.smsOpt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.smsOpt input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; }
+.consentLine { font-size: 0.86rem; line-height: 1.45; }
+.consentLine a { font-weight: 700; }
+.demoDone .demoActions { flex-wrap: wrap; }
+.demoDone .demoActions a, .depositPay {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.demoDone .demoActions a.demoGhost { border: 1px solid rgba(255,255,255,0.3); }
+#deposit-step { margin-top: 12px; }
+#deposit-step a { color: inherit; font-weight: 800; }
+.depositPay { width: 100%; margin-top: 8px; background: #1446d8; color: #fff !important; }
+@media (max-width: 420px) {
+  .demoActions { flex-wrap: wrap; }
+  .demoHold, .demoGhost { flex: 1 1 100%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   dialog.demo { scroll-behavior: auto; }

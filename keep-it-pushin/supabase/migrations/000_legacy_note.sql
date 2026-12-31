@@ -1,0 +1,11 @@
+-- Keep It Pushin legacy schema note. Comment-only. Do not run as a schema change.
+--
+-- Project jrmdutydltpjoezalczn already had an unused, empty December 16 schema
+-- when 001_booking_requests.sql and 002_admin.sql were applied.
+--
+-- The old payments table was renamed to legacy_payments_dec16.
+-- The old receipts table was renamed to legacy_receipts_dec16.
+-- Public execute was revoked on the old functions from that December 16 schema.
+--
+-- The current booking, admin, payments, and receipts objects are the ones
+-- created by 001_booking_requests.sql and 002_admin.sql.

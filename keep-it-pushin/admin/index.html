@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f8faff">
+<title>Admin · Keep It Pushin</title>
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/apple-touch.png">
+<link rel="preload" href="../assets/fonts/plus-jakarta-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plus-jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../brand/logo-horizontal-header.webp" as="image">
+<link rel="stylesheet" href="../css/fonts-editorial.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <div id="boot" class="boot">
+    <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+    <p>Checking sign-in…</p>
+  </div>
+
+  <section id="login" class="login" hidden>
+    <div class="loginCard">
+      <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+      <p class="kicker">Private admin</p>
+      <h1>Sign in to run the books.</h1>
+      <p>Only Andrea-Paige can open this page. Send the sign-in email, then enter the 6-digit code. The code works even if the email link opens the wrong page.</p>
+      <form id="login-form">
+        <label>Email
+          <input id="login-email" name="email" type="email" autocomplete="username" value="KeepItPushinCleaningServices@gmail.com" required>
+        </label>
+        <button type="submit">Send sign-in email</button>
+      </form>
+      <form id="code-form">
+        <label>6-digit code
+          <input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456">
+        </label>
+        <button type="submit">Sign in with code</button>
+      </form>
+      <p id="login-note" class="note" role="status"></p>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="brandLockup">
+        <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
+        <div>
+          <p class="kicker">Private admin</p>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+      </div>
+      <button type="button" id="sign-out" class="ghost">Sign out</button>
+    </header>
+    <main id="view"></main>
+    <nav class="tabs" aria-label="Admin">
+      <button type="button" data-view="dashboard" aria-current="page">Dashboard</button>
+      <button type="button" data-view="bookings">Bookings</button>
+      <button type="button" data-view="records">Records</button>
+      <button type="button" data-view="clients">Clients</button>
+    </nav>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button type="button" id="lightbox-close">Close</button>
+    <figure>
+      <img id="lightbox-image" alt="Room photo">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <article id="print-sheet" class="printSheet" hidden></article>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script src="../js/booking-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

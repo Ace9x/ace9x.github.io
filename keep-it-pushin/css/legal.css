@@ -1,0 +1,24 @@
+body.legal {
+  margin: 0;
+  background: #f8faff;
+  color: #0b1736;
+  font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
+  color-scheme: light;
+}
+.legalPage { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 64px; }
+.legalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 18px;
+}
+.legalHeader img { height: 42px; width: auto; max-width: min(240px, 62vw); }
+.legalHeader a.homeLink { font-weight: 800; color: #1d4ed8; text-decoration: none; }
+.legalPage h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -0.04em; margin: 8px 0 8px; }
+.legalPage h2 { margin: 28px 0 8px; font-size: 1.25rem; }
+.legalPage p, .legalPage li { line-height: 1.55; color: #3d4d6b; }
+.legalPage a { color: #1d4ed8; }
+.legalMeta { color: #3d4d6b; }
+.legalFooter { margin-top: 36px; padding-top: 16px; border-top: 1px solid rgba(29,78,216,.12); }
+.legalFooter p { margin: 6px 0; }
