@@ -1,5 +1,8 @@
 body.lumen {
-  background: #f8faff;
+  background-color: #f8faff;
+  background-image: url("../assets/sparkle-white.webp");
+  background-repeat: repeat;
+  background-size: 160px 160px;
   color: #0b1736;
   color-scheme: light;
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
@@ -19,7 +22,10 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   background:
     radial-gradient(900px 420px at 88% 0%, rgba(29, 78, 216, 0.12), transparent 58%),
     radial-gradient(700px 380px at 0% 18%, rgba(56, 189, 248, 0.1), transparent 55%),
+    url("../assets/sparkle-white.webp"),
     var(--wash);
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-size: auto, auto, 160px 160px, auto;
   color: var(--ink);
   overflow-x: clip;
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));

@@ -517,6 +517,11 @@
     details.bookingId = bookingId;
     const fallback =
       "Please text the room photos to (917) 995-8329 with your booking summary. Your booking request can still be sent.";
+    if (!photosRequired()) {
+      details.photoNote = "Photos can be added on the booking page or texted with this summary.";
+      details.uploadOk = false;
+    }
+
     const client = getClient();
     if (!client) {
       details.photoNote = fallback;

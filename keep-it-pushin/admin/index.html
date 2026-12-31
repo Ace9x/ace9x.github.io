@@ -54,7 +54,10 @@
           <h1 id="view-title">Dashboard</h1>
         </div>
       </div>
-      <button type="button" id="sign-out" class="ghost">Sign out</button>
+      <div class="topActions">
+        <button type="button" id="help-btn" class="ghost helpBtn" aria-haspopup="dialog" aria-controls="help-panel">Help</button>
+        <button type="button" id="sign-out" class="ghost">Sign out</button>
+      </div>
     </header>
     <main id="view"></main>
     <nav class="tabs" aria-label="Admin">
@@ -63,6 +66,60 @@
       <button type="button" data-view="records">Records</button>
       <button type="button" data-view="clients">Clients</button>
     </nav>
+  </div>
+
+  <div id="tour" class="tour" hidden>
+    <div class="tourSpot" id="tour-spot" hidden></div>
+    <div class="tourCard" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">
+      <p class="tourKicker" id="tour-progress">Step 1 of 7</p>
+      <h2 id="tour-title">Dashboard</h2>
+      <p id="tour-body"></p>
+      <div class="tourDots" id="tour-dots" aria-hidden="true"></div>
+      <div class="tourActions">
+        <button type="button" class="ghost" id="tour-back">Back</button>
+        <button type="button" class="ghost" id="tour-skip">Skip</button>
+        <button type="button" id="tour-next">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-panel" class="helpPanel" hidden>
+    <div class="helpCard" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="helpHead">
+        <div>
+          <p class="kicker">Admin help</p>
+          <h2 id="help-title">How do I…?</h2>
+        </div>
+        <button type="button" class="ghost" id="help-close">Close</button>
+      </div>
+      <div class="helpList">
+        <details>
+          <summary>How does a booking arrive?</summary>
+          <p>A client sends a request from the website with their name, phone, address, rooms, and photos. It shows up on Dashboard and in Bookings. Open it from either place.</p>
+        </details>
+        <details>
+          <summary>How do I set the final price and travel fee?</summary>
+          <p>Open the booking, look at the room photos, then enter a price for each room and the travel fee for that job. Tap Save evaluation. The online estimate is only a starting point.</p>
+        </details>
+        <details>
+          <summary>How do I mark the deposit or balance paid?</summary>
+          <p>Open the booking and use Record a payment. Choose Deposit, Location fee, or Balance, pick how they paid, enter the amount and date, then save. The status updates after the payment is recorded.</p>
+        </details>
+        <details>
+          <summary>How do I print a receipt?</summary>
+          <p>Saving a payment makes a receipt. For a final invoice, open the booking and tap Final invoice. Open the receipt or invoice, then tap Print or save PDF.</p>
+        </details>
+        <details>
+          <summary>How do I export a month?</summary>
+          <p>Open Records. Each year is grouped by month. Tap Export next to the month you want, or export the whole year. The file is a CSV you can open in a spreadsheet.</p>
+        </details>
+        <details>
+          <summary>Where do I find a client?</summary>
+          <p>Open Clients. Each person is listed with their phone number and how many bookings they have. Tap a name to see their visits.</p>
+        </details>
+      </div>
+      <button type="button" id="help-tour">Show me around</button>
+    </div>
   </div>
 
   <div id="lightbox" class="lightbox" hidden>

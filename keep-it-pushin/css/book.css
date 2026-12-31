@@ -1,6 +1,9 @@
 .page {
   min-height: 100vh;
-  background: #eef2ff;
+  background-color: #eef2ff;
+  background-image: url("../assets/sparkle-white.webp");
+  background-repeat: repeat;
+  background-size: 160px 160px;
   color: #10182e;
   color-scheme: light;
   display: grid;

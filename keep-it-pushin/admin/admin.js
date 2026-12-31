@@ -148,6 +148,11 @@
     boot.hidden = true;
     app.hidden = true;
     login.hidden = false;
+    const tour = document.getElementById("tour");
+    const help = document.getElementById("help-panel");
+    if (tour) tour.hidden = true;
+    if (help) help.hidden = true;
+    document.body.classList.remove("tourOpen");
     if (message) loginNote.textContent = message;
   }
   function showApp() {
@@ -231,7 +236,7 @@
       .sort((a, b) => String(a.preferred_time).localeCompare(String(b.preferred_time)))
       .slice(0, 6);
     view.innerHTML = `
-      <div class="cards">
+      <div class="cards" data-tour="dashboard">
         <article class="card"><span>Bookings this month</span><strong>${monthBookings.length}</strong></article>
         <article class="card"><span>Revenue collected</span><strong>${money(revenue)}</strong></article>
         <article class="card"><span>Deposits</span><strong>${money(deposits)}</strong></article>
@@ -279,7 +284,7 @@
         <label>From <input id="filter-from" type="date" value="${escapeHtml(state.filters.from)}"></label>
         <label>To <input id="filter-to" type="date" value="${escapeHtml(state.filters.to)}"></label>
       </section>
-      <div class="list">${rows.length ? rows.map(bookingButton).join("") : emptyState("No bookings match", "Try another name, phone number, status, or date range.")}</div>`;
+      <div class="list" data-tour="bookings">${rows.length ? rows.map(bookingButton).join("") : emptyState("No bookings match", "Try another name, phone number, status, or date range.")}</div>`;
   }
 
   function roomEntries(booking) {
@@ -346,7 +351,7 @@
         <div><span>Location fee</span><strong>${booking.location_fee == null || booking.location_fee === "" ? "Not set" : money(booking.location_fee)}</strong></div>
         <div class="due"><span>Balance due</span><strong>${due == null ? "Set the final price first" : money(due)}</strong></div>
       </section>
-      <section class="panel">
+      <section class="panel" data-tour="photos">
         <h2>Room photos</h2>
         <div class="photos">${
           state.photos.length
@@ -358,7 +363,7 @@
             : emptyState("No room photos yet", "Photos appear here after the client uploads them with the booking.")
         }</div>
       </section>
-      <section class="panel">
+      <section class="panel" data-tour="price">
         <h2>Evaluated price</h2>
         <form id="price-form" class="grid2">
           ${rooms.map((room) => `<label>${escapeHtml(room.name || room.key)}<input name="room-${escapeHtml(room.key)}" type="number" min="0" step="0.01" value="${escapeHtml(prices[room.key] ?? "")}"></label>`).join("")}
@@ -376,7 +381,7 @@
           <button type="button" class="ghost" data-invoice>Final invoice</button>
         </div>
       </section>
-      <section class="panel">
+      <section class="panel" data-tour="pay">
         <h2>Record a payment</h2>
         <form id="pay-form" class="grid2">
           <label>What <select name="kind"><option value="deposit">Deposit $40</option><option value="location_fee">Location fee</option><option value="balance">Balance</option></select></label>
@@ -454,7 +459,7 @@
     view.innerHTML = `
       <div class="actions">
         <button type="button" class="ghost" data-open="${escapeHtml(receipt.booking_id)}">Back to booking</button>
-        <button type="button" data-print>Print or save PDF</button>
+        <button type="button" data-print data-tour="receipt">Print or save PDF</button>
       </div>
       ${receiptHtml(receipt)}`;
   }
@@ -492,7 +497,7 @@
     const years = groupedRecords();
     const yearKeys = Object.keys(years).sort().reverse();
     view.innerHTML = yearKeys.length
-      ? yearKeys
+      ? `<div data-tour="records">${yearKeys
           .map((year) => {
             const months = Object.keys(years[year]).sort().reverse();
             const yearPayments = months.flatMap((month) => years[year][month].payments);
@@ -518,8 +523,8 @@
                 .join("")}
             </section>`;
           })
-          .join("")
-      : emptyState("No records yet", "Bookings, payments, and receipts will collect here by year and month.");
+          .join("")}</div>`
+      : `<div data-tour="records">${emptyState("No records yet", "Bookings, payments, and receipts will collect here by year and month.")}</div>`;
   }
 
   function clientGroups() {
@@ -542,7 +547,7 @@
       return;
     }
     const groups = clientGroups();
-    view.innerHTML = `<div class="list">${
+    view.innerHTML = `<div class="list" data-tour="clients">${
       groups.length
         ? groups
             .map(
@@ -647,6 +652,7 @@
   });
 
   document.querySelector(".tabs").addEventListener("click", (event) => {
+    if (!document.getElementById("tour").hidden) return;
     const button = event.target.closest("[data-view]");
     if (button) setView(button.dataset.view);
   });
@@ -858,6 +864,7 @@
     showApp();
     touch();
     setView("dashboard");
+    maybeStartTour();
   }
 
   async function start() {
@@ -871,6 +878,244 @@
     });
     await enter();
   }
+
+  const TOUR_KEY = "kipAdminTourDone";
+  const tourRoot = document.getElementById("tour");
+  const tourSpot = document.getElementById("tour-spot");
+  const tourTitle = document.getElementById("tour-title");
+  const tourBody = document.getElementById("tour-body");
+  const tourProgress = document.getElementById("tour-progress");
+  const tourDots = document.getElementById("tour-dots");
+  const tourBack = document.getElementById("tour-back");
+  const tourNext = document.getElementById("tour-next");
+  const helpPanel = document.getElementById("help-panel");
+  const tourSteps = [
+    {
+      title: "This is your dashboard",
+      body: "Start here. You can see this month’s bookings, money collected, deposits, and balances still owed.",
+      target: "[data-tour='dashboard']",
+      prepare: () => setView("dashboard"),
+    },
+    {
+      title: "Bookings land here",
+      body: "When a client sends a request, it shows up in Bookings. Search by name or phone, or filter by status and date.",
+      target: "[data-tour='bookings']",
+      prepare: () => setView("bookings"),
+    },
+    {
+      title: "Open a booking to see the rooms",
+      body: "Tap a booking to open it. Room photos the client uploaded sit near the top, labeled by room.",
+      target: "[data-tour='photos']",
+      fallback: "[data-tour='bookings']",
+      prepare: openTourBooking,
+    },
+    {
+      title: "Set the final price and travel fee",
+      body: "After you look at the rooms, enter a price for each room and the travel fee for this job. Then tap Save evaluation. The online estimate is only a starting point.",
+      target: "[data-tour='price']",
+      fallback: "[data-tour='bookings']",
+      prepare: openTourBooking,
+    },
+    {
+      title: "Record a payment, then make the receipt",
+      body: "When the client pays the deposit, travel fee, or balance, record it here. Saving a payment makes a receipt. Use Final invoice when the job is priced, then Print or save PDF.",
+      target: "[data-tour='pay']",
+      fallback: "[data-tour='bookings']",
+      prepare: openTourBooking,
+    },
+    {
+      title: "Records by year and month",
+      body: "Records groups bookings, payments, and receipts by year and month. Export a month or a year as a CSV for your spreadsheet.",
+      target: "[data-tour='records']",
+      prepare: () => setView("records"),
+    },
+    {
+      title: "Clients stay together here",
+      body: "Clients lists everyone who has booked, with their phone number and visits. Tap a name to see that person’s bookings.",
+      target: "[data-tour='clients']",
+      prepare: () => {
+        state.clientKey = null;
+        setView("clients");
+      },
+    },
+  ];
+  let tourIndex = 0;
+  let tourReturnFocus = null;
+
+  function tourDone() {
+    try {
+      return localStorage.getItem(TOUR_KEY) === "1";
+    } catch (error) {
+      return false;
+    }
+  }
+  function rememberTour() {
+    try {
+      localStorage.setItem(TOUR_KEY, "1");
+    } catch (error) {
+      // Private mode can block storage. The tour can still be replayed from Help.
+    }
+  }
+  function openTourBooking() {
+    const booking = state.bookings[0];
+    if (!booking) {
+      setView("bookings");
+      return;
+    }
+    state.selectedId = booking.id;
+    setView("detail");
+  }
+  function waitForTarget(step) {
+    return new Promise((resolve) => {
+      const started = Date.now();
+      const tick = () => {
+        const node = document.querySelector(step.target) || (step.fallback && document.querySelector(step.fallback)) || document.getElementById("view");
+        if (node && node.textContent && node.textContent.indexOf("Loading booking") === -1) {
+          resolve(node);
+          return;
+        }
+        if (Date.now() - started > 2500) {
+          resolve(node || document.getElementById("view"));
+          return;
+        }
+        window.setTimeout(tick, 40);
+      };
+      tick();
+    });
+  }
+  function placeTourCard(rect) {
+    const card = tourRoot.querySelector(".tourCard");
+    const mobile = window.innerWidth < 900;
+    card.style.top = "";
+    card.style.bottom = "";
+    card.style.left = "";
+    card.style.right = "";
+    if (mobile) {
+      card.style.top = "auto";
+      card.style.bottom = "calc(84px + env(safe-area-inset-bottom, 0px))";
+      return;
+    }
+    card.style.left = "auto";
+    card.style.right = "28px";
+    card.style.top = "auto";
+    card.style.bottom = "28px";
+  }
+  function revealTarget(node) {
+    const mobile = window.innerWidth < 900;
+    const card = tourRoot.querySelector(".tourCard");
+    const reserve = mobile ? (card.offsetHeight || 230) + 100 : (card.offsetHeight || 240) + 48;
+    const rect = node.getBoundingClientRect();
+    const topLimit = mobile ? 86 : 100;
+    const room = window.innerHeight - reserve - topLimit;
+    const desiredTop = rect.height > room ? topLimit : topLimit + Math.max(0, (room - rect.height) / 2);
+    if (Math.abs(rect.top - desiredTop) > 8) {
+      window.scrollTo({ top: window.scrollY + rect.top - desiredTop, behavior: "auto" });
+    }
+  }
+  function drawSpot(node) {
+    const mobile = window.innerWidth < 900;
+    const card = tourRoot.querySelector(".tourCard");
+    const reserve = mobile ? (card.offsetHeight || 230) + 96 : 16;
+    const rect = node.getBoundingClientRect();
+    const pad = 8;
+    const top = Math.max(8, rect.top - pad);
+    const left = Math.max(8, rect.left - pad);
+    const width = Math.min(window.innerWidth - left - 8, rect.width + pad * 2);
+    const maxHeight = Math.max(56, window.innerHeight - top - reserve);
+    const height = Math.min(maxHeight, Math.max(48, rect.height + pad * 2));
+    tourSpot.hidden = false;
+    tourSpot.style.top = `${top}px`;
+    tourSpot.style.left = `${left}px`;
+    tourSpot.style.width = `${width}px`;
+    tourSpot.style.height = `${height}px`;
+    placeTourCard({ top, left, width, height, bottom: top + height, right: left + width });
+  }
+  async function showTourStep() {
+    const step = tourSteps[tourIndex];
+    tourProgress.textContent = `Step ${tourIndex + 1} of ${tourSteps.length}`;
+    tourTitle.textContent = step.title;
+    tourBody.textContent = step.body;
+    tourBack.disabled = tourIndex === 0;
+    tourNext.textContent = tourIndex === tourSteps.length - 1 ? "Done" : "Next";
+    tourDots.innerHTML = tourSteps.map((_, index) => `<span class="${index === tourIndex ? "isOn" : ""}"></span>`).join("");
+    step.prepare();
+    const node = await waitForTarget(step);
+    revealTarget(node);
+    window.requestAnimationFrame(() => {
+      revealTarget(node);
+      drawSpot(node);
+    });
+    tourNext.focus({ preventScroll: true });
+  }
+  function refreshTourSpot() {
+    if (tourRoot.hidden) return;
+    const step = tourSteps[tourIndex];
+    const node = document.querySelector(step.target) || (step.fallback && document.querySelector(step.fallback));
+    if (node) drawSpot(node);
+  }
+  function startTour() {
+    closeHelp();
+    tourReturnFocus = document.activeElement;
+    tourIndex = 0;
+    tourRoot.hidden = false;
+    document.body.classList.add("tourOpen");
+    showTourStep();
+  }
+  function endTour() {
+    rememberTour();
+    tourRoot.hidden = true;
+    tourSpot.hidden = true;
+    document.body.classList.remove("tourOpen");
+    setView("dashboard");
+    const helpBtn = document.getElementById("help-btn");
+    if (helpBtn) helpBtn.focus();
+    else if (tourReturnFocus && tourReturnFocus.focus) tourReturnFocus.focus();
+  }
+  function maybeStartTour() {
+    if (!tourDone()) startTour();
+  }
+  function openHelp() {
+    helpPanel.hidden = false;
+    document.getElementById("help-close").focus();
+  }
+  function closeHelp() {
+    helpPanel.hidden = true;
+  }
+
+  document.getElementById("help-btn").addEventListener("click", openHelp);
+  document.getElementById("help-close").addEventListener("click", () => {
+    closeHelp();
+    document.getElementById("help-btn").focus();
+  });
+  document.getElementById("help-tour").addEventListener("click", startTour);
+  helpPanel.addEventListener("click", (event) => {
+    if (event.target === helpPanel) closeHelp();
+  });
+  document.getElementById("tour-skip").addEventListener("click", endTour);
+  tourBack.addEventListener("click", () => {
+    if (tourIndex === 0) return;
+    tourIndex -= 1;
+    showTourStep();
+  });
+  tourNext.addEventListener("click", () => {
+    if (tourIndex >= tourSteps.length - 1) {
+      endTour();
+      return;
+    }
+    tourIndex += 1;
+    showTourStep();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (!helpPanel.hidden) {
+      closeHelp();
+      document.getElementById("help-btn").focus();
+    } else if (!tourRoot.hidden) {
+      endTour();
+    }
+  });
+  window.addEventListener("resize", refreshTourSpot);
+  window.addEventListener("scroll", refreshTourSpot, { passive: true });
 
   start();
 })();
