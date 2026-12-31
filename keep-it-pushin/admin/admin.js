@@ -614,18 +614,26 @@
       loginNote.textContent = "Add the Supabase publishable key in js/booking-config.js first.";
       return;
     }
+    const adminUrl = `${window.location.origin}${window.location.pathname}`;
     const { error } = await client.auth.signInWithOtp({
       email,
-      options: { shouldCreateUser: true, emailRedirectTo: window.location.href.split("#")[0] },
+      options: { shouldCreateUser: true, emailRedirectTo: adminUrl },
     });
-    loginNote.textContent = error ? error.message : "Check the email for a magic link or one-time code.";
-    document.getElementById("code-form").hidden = false;
+    loginNote.textContent = error
+      ? error.message
+      : "Check the email, then enter the 6-digit code here. Use the code if the link opens the wrong page.";
+    const codeInput = document.getElementById("login-code");
+    if (!error && codeInput) codeInput.focus();
   });
 
   document.getElementById("code-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = document.getElementById("login-email").value.trim();
     const token = document.getElementById("login-code").value.trim();
+    if (!/^\d{6}$/.test(token)) {
+      loginNote.textContent = "Enter the 6-digit code from the email.";
+      return;
+    }
     const { error } = await client.auth.verifyOtp({ email, token, type: "email" });
     if (error) loginNote.textContent = error.message;
     else await enter();

@@ -10,16 +10,21 @@ The website uses only the publishable key in `js/booking-config.js`. Do not past
 
 1. Open the Supabase dashboard for project `jrmdutydltpjoezalczn`.
 2. Open **SQL Editor**.
-3. Run `migrations/001_booking_requests.sql`.
-4. Run `migrations/002_admin.sql`.
+3. `migrations/000_legacy_note.sql` is a comment-only note about the unused December 16 schema. It does not change the database.
+4. Run `migrations/001_booking_requests.sql`.
+5. Run `migrations/002_admin.sql`.
 
-## Turn on email sign-in for the admin page
+## Dashboard settings for admin sign-in
 
-1. Open **Authentication** → **Sign In / Providers** and keep Email enabled.
-2. Open **Authentication** → **URL Configuration**.
-3. Set the Site URL to `https://ace9x.github.io/keep-it-pushin/admin/`.
-4. Add that same address as a redirect URL.
-5. Magic links work with the default email template. To also allow a one-time code, add `{{ .Token }}` to the Magic Link and Confirm signup templates.
+Set these two things in the Supabase dashboard:
+
+1. **Authentication → URL Configuration**
+   - Site URL: `https://ace9x.github.io/keep-it-pushin/admin/`
+   - Redirect URL: `https://ace9x.github.io/keep-it-pushin/admin/`
+2. **Authentication → Email Templates → Magic Link**
+   - Add `{{ .Token }}` to the template so the email includes the 6-digit code.
+
+The admin page sends the magic link back to the current admin URL, and the 6-digit code is the main sign-in path if the link opens the wrong page. Keep Email enabled under **Authentication → Sign In / Providers**.
 
 Only `KeepItPushinCleaningServices@gmail.com` can read business records. That rule is enforced in the database by `is_admin()`.
 
@@ -45,7 +50,7 @@ The bucket is private. A public link will not open a photo. The admin page opens
 
 1. Open `https://ace9x.github.io/keep-it-pushin/admin/`.
 2. Enter `KeepItPushinCleaningServices@gmail.com`.
-3. Open the magic link, or enter the one-time code from the email.
+3. Enter the 6-digit code from the email. The magic link is optional.
 4. Use Dashboard, Bookings, Records, and Clients.
 5. Sign out when finished. The page also signs out after 30 minutes of inactivity.
 

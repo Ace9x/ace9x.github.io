@@ -26,18 +26,18 @@
       <img src="../brand/logo-horizontal-header.webp" width="640" height="129" alt="Keep It Pushin Cleaning Services LLC">
       <p class="kicker">Private admin</p>
       <h1>Sign in to run the books.</h1>
-      <p>Only Andrea-Paige can open this page. Enter the business email and use the magic link or one-time code.</p>
+      <p>Only Andrea-Paige can open this page. Send the sign-in email, then enter the 6-digit code. The code works even if the email link opens the wrong page.</p>
       <form id="login-form">
         <label>Email
           <input id="login-email" name="email" type="email" autocomplete="username" value="KeepItPushinCleaningServices@gmail.com" required>
         </label>
         <button type="submit">Send sign-in email</button>
       </form>
-      <form id="code-form" hidden>
-        <label>One-time code
-          <input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8">
+      <form id="code-form">
+        <label>6-digit code
+          <input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456">
         </label>
-        <button type="submit">Verify code</button>
+        <button type="submit">Sign in with code</button>
       </form>
       <p id="login-note" class="note" role="status"></p>
     </div>

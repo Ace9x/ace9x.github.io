@@ -1,7 +1,7 @@
 /* One place to switch booking, payments, and photo storage.
    Leave stripePaymentLink empty until a real Stripe Payment Link exists.
    locationFee stays null. Paige sets the location fee per booking in admin. It is not added to the online estimate.
-   supabasePublishableKey is a placeholder. Paste the publishable key only.
+   supabasePublishableKey is the public browser key. It is safe to commit.
    Never put a secret key or service role key in this file. */
 window.KIP_BOOKING = {
   businessName: "Keep It Pushin Cleaning Services LLC",
@@ -17,5 +17,5 @@ window.KIP_BOOKING = {
   locationFee: null,
   stripePaymentLink: "",
   supabaseUrl: "https://jrmdutydltpjoezalczn.supabase.co",
-  supabasePublishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY",
+  supabasePublishableKey: "sb_publishable_2uezdYQupOFod1yzLnpWcQ_-aiL7JjV",
 };
