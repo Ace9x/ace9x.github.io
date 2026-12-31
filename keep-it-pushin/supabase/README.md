@@ -49,7 +49,7 @@ The bucket is private. A public link will not open a photo. The admin page opens
 4. Use Dashboard, Bookings, Records, and Clients.
 5. Sign out when finished. The page also signs out after 30 minutes of inactivity.
 
-On a booking, enter the evaluated price for each room and the travel fee for that job, then record the deposit, travel fee, and balance. The travel fee is usually $20–30 based on location and is confirmed after review. It is not added to the online estimate. The remaining balance is the final cleaning total plus the travel fee, minus payments. Record the balance before marking the work started or completed.
+On a booking, enter the evaluated price for each room and the location fee for that job, then record the deposit, location fee, and balance. Plus a location fee based on your area, confirmed by Keep It Pushin before your visit. It is not added to the online estimate. The remaining balance is the final cleaning total plus the location fee, minus payments. Record the balance before marking the work started or completed.
 
 Receipts and yearly records can be printed, saved as PDF, or exported as CSV for bookkeeping.
 

@@ -46,7 +46,7 @@
     return Number(amount || 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
   }
   function travelFeeCopy() {
-    return "Travel fee ($20–30, based on location) is confirmed by Keep It Pushin after review.";
+    return "Plus a location fee based on your area, confirmed by Keep It Pushin before your visit.";
   }
   function depositDue() {
     return bookingConfig().depositAmount;
@@ -401,7 +401,7 @@
       `When: ${details.when}`,
       `Rooms: ${details.rooms}`,
       `Estimate: ${details.estimate}`,
-      `Travel fee: ${travelFeeCopy()}`,
+      travelFeeCopy(),
       `Notes: ${details.notes || "None"}`,
       `SMS updates: ${details.sms ? "Yes, customer opted in" : "No"}`,
       `Deposit due to book: ${dollars(depositDue())}.`,
@@ -436,7 +436,7 @@
       <p>${travelFeeCopy()}</p>
       ${stripe}
       <p><a class="demoHold depositPay" href="${config.venmoUrl}" rel="noopener noreferrer">Pay ${due} on Venmo</a></p>
-      <p class="demoFine">On arrival, Andrea-Paige evaluates the home and sets the final price. The remaining balance, the final cleaning price plus the travel fee, minus the $40 deposit, is due before work starts.</p>`;
+      <p class="demoFine">On arrival, Andrea-Paige evaluates the home and sets the final price. The remaining balance, the final cleaning price plus the location fee, minus the $40 deposit, is due before work starts.</p>`;
   }
   function paintPayCopy() {
     const config = bookingConfig();
@@ -591,7 +591,7 @@
       if (title) title.textContent = "Request this visit";
       if (lead) {
         lead.textContent =
-          "Send the rooms, photos, estimate, time, and your contact details to Andrea-Paige. Pay the $40 deposit to book. The online number is a starting estimate. The travel fee is confirmed after review.";
+          "Send the rooms, photos, estimate, time, and your contact details to Andrea-Paige. Pay the $40 deposit to book. The online number is a starting estimate. Plus a location fee based on your area, confirmed by Keep It Pushin before your visit.";
       }
     }
     dialog.showModal();

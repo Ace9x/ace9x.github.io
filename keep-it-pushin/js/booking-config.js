@@ -1,6 +1,6 @@
 /* One place to switch booking, payments, and photo storage.
    Leave stripePaymentLink empty until a real Stripe Payment Link exists.
-   The travel fee is set per booking in admin after review. It is not added to the online estimate.
+   locationFee stays null. Paige sets the location fee per booking in admin. It is not added to the online estimate.
    supabasePublishableKey is a placeholder. Paste the publishable key only.
    Never put a secret key or service role key in this file. */
 window.KIP_BOOKING = {
@@ -14,6 +14,7 @@ window.KIP_BOOKING = {
   venmoUrl: "https://venmo.com/u/KeepItPushinCleaning",
   depositAmount: 40,
   depositLabel: "$40",
+  locationFee: null,
   stripePaymentLink: "",
   supabaseUrl: "https://jrmdutydltpjoezalczn.supabase.co",
   supabasePublishableKey: "YOUR_SUPABASE_PUBLISHABLE_KEY",

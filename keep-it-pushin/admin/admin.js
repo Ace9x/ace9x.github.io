@@ -10,6 +10,12 @@
     ["no_show", "No-show"],
   ];
   const METHODS = ["stripe", "venmo", "cash", "check", "ach"];
+  const KINDS = {
+    deposit: "Deposit",
+    location_fee: "Location fee",
+    balance: "Balance",
+  };
+  const FEE_COPY = "Plus a location fee based on your area, confirmed by Keep It Pushin before your visit.";
   const config = Object.assign(
     {
       businessName: "Keep It Pushin Cleaning Services LLC",
@@ -18,6 +24,7 @@
       supabaseUrl: "",
       supabasePublishableKey: "",
       depositAmount: 40,
+      locationFee: null,
     },
     window.KIP_BOOKING || {},
   );
@@ -41,6 +48,13 @@
   let client = null;
   let idleTimer = null;
 
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
   function money(value) {
     return Number(value || 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
   }
@@ -48,17 +62,79 @@
     const found = STATUSES.find((item) => item[0] === status);
     return found ? found[1] : status;
   }
+  function statusPill(status) {
+    return `<span class="pill pill-${escapeHtml(status || "new")}">${escapeHtml(statusLabel(status))}</span>`;
+  }
+  function methodLabel(method) {
+    const value = String(method || "").toLowerCase();
+    if (value === "ach") return "ACH";
+    return value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
+  }
+  function kindLabel(kind) {
+    return KINDS[kind] || methodLabel(kind);
+  }
+  function formatPhone(value) {
+    const digits = String(value || "").replace(/\D/g, "");
+    const local = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+    if (local.length === 10) return `(${local.slice(0, 3)}) ${local.slice(3, 6)}-${local.slice(6)}`;
+    return value || "";
+  }
   function nyDate(value) {
     if (!value) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return String(value);
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value).slice(0, 10);
     return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(date);
+  }
+  function formatDay(value) {
+    if (!value) return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) {
+      const [year, month, day] = String(value).split("-").map(Number);
+      return new Intl.DateTimeFormat("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(Date.UTC(year, month - 1, day, 12)));
+    }
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "America/New_York",
+    }).format(date);
+  }
+  function formatWhen(value) {
+    if (!value) return "No time set";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return formatDay(value);
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    const time = new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: "America/New_York",
+    }).format(date);
+    return `${formatDay(value)} · ${time}`;
   }
   function monthKey(value) {
     return nyDate(value).slice(0, 7);
   }
   function yearKey(value) {
     return nyDate(value).slice(0, 4);
+  }
+  function monthLabel(value) {
+    if (!/^\d{4}-\d{2}$/.test(value)) return value;
+    const [year, month] = value.split("-").map(Number);
+    return new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" }).format(
+      new Date(Date.UTC(year, month - 1, 1, 12)),
+    );
+  }
+  function emptyState(titleText, body) {
+    return `<div class="empty"><strong>${escapeHtml(titleText)}</strong><p>${escapeHtml(body)}</p></div>`;
   }
   function adminEmail() {
     return String(config.adminEmail || config.email || "").toLowerCase();
@@ -129,6 +205,7 @@
     });
     const labels = { dashboard: "Dashboard", bookings: "Bookings", records: "Records", clients: "Clients", detail: "Booking", receipt: "Receipt" };
     title.textContent = labels[name] || "Admin";
+    window.scrollTo(0, 0);
     render();
   }
 
@@ -160,44 +237,48 @@
         <article class="card"><span>Balances owed</span><strong>${money(owed)}</strong></article>
       </div>
       <section class="panel">
-        <h2>Upcoming visits</h2>
-        <div class="list">${upcoming.length ? upcoming.map(bookingButton).join("") : "<p class='muted'>No upcoming visits.</p>"}</div>
+        <div class="panelHead"><h2>Upcoming visits</h2></div>
+        <div class="list">${upcoming.length ? upcoming.map(bookingButton).join("") : emptyState("No upcoming visits", "New bookings appear here after a client picks a time.")}</div>
       </section>`;
   }
 
   function bookingButton(booking) {
-    return `<button type="button" class="rowbtn" data-open="${booking.id}">
-      <strong>${booking.name}</strong>
-      <span class="meta">${statusLabel(booking.status)} · ${booking.preferred_time ? new Date(booking.preferred_time).toLocaleString("en-US", { timeZone: "America/New_York" }) : "No time"} · ${booking.phone}</span>
+    return `<button type="button" class="rowbtn" data-open="${escapeHtml(booking.id)}">
+      <span class="visitTop"><strong>${escapeHtml(booking.name)}</strong>${statusPill(booking.status)}</span>
+      <span class="meta">${escapeHtml(formatWhen(booking.preferred_time))}</span>
+      <span class="meta">${escapeHtml(formatPhone(booking.phone))}</span>
     </button>`;
   }
 
   function filteredBookings() {
     const q = state.filters.q.trim().toLowerCase();
+    const digits = q.replace(/\D/g, "");
     return state.bookings.filter((booking) => {
       if (state.filters.status && booking.status !== state.filters.status) return false;
       const day = nyDate(booking.preferred_time || booking.created_at);
       if (state.filters.from && day < state.filters.from) return false;
       if (state.filters.to && day > state.filters.to) return false;
-      if (q && !`${booking.name} ${booking.phone}`.toLowerCase().includes(q)) return false;
+      const haystack = `${booking.name} ${booking.phone} ${formatPhone(booking.phone)}`.toLowerCase();
+      if (q && !haystack.includes(q) && !(digits && String(booking.phone || "").replace(/\D/g, "").includes(digits))) return false;
       return true;
     });
   }
 
   function renderBookings() {
+    const rows = filteredBookings();
     view.innerHTML = `
       <section class="panel filters">
-        <label>Search name or phone <input id="filter-q" value="${state.filters.q}"></label>
+        <label>Search name or phone <input id="filter-q" value="${escapeHtml(state.filters.q)}"></label>
         <label>Status
           <select id="filter-status">
             <option value="">All statuses</option>
             ${STATUSES.map(([value, label]) => `<option value="${value}" ${state.filters.status === value ? "selected" : ""}>${label}</option>`).join("")}
           </select>
         </label>
-        <label>From <input id="filter-from" type="date" value="${state.filters.from}"></label>
-        <label>To <input id="filter-to" type="date" value="${state.filters.to}"></label>
+        <label>From <input id="filter-from" type="date" value="${escapeHtml(state.filters.from)}"></label>
+        <label>To <input id="filter-to" type="date" value="${escapeHtml(state.filters.to)}"></label>
       </section>
-      <div class="list">${filteredBookings().map(bookingButton).join("") || "<p class='muted'>No bookings match.</p>"}</div>`;
+      <div class="list">${rows.length ? rows.map(bookingButton).join("") : emptyState("No bookings match", "Try another name, phone number, status, or date range.")}</div>`;
   }
 
   function roomEntries(booking) {
@@ -231,7 +312,7 @@
   async function renderDetail() {
     const booking = bookingById(state.selectedId);
     if (!booking) {
-      view.innerHTML = "<p>Booking not found.</p>";
+      view.innerHTML = emptyState("Booking not found", "Go back to the bookings list and open another visit.");
       return;
     }
     view.innerHTML = "<p class='muted'>Loading booking…</p>";
@@ -243,33 +324,50 @@
     const due = balanceDue(booking);
     const rooms = roomEntries(booking);
     const prices = booking.room_prices || {};
+    const feeValue = booking.location_fee == null ? "" : booking.location_fee;
     view.innerHTML = `
       <button type="button" class="ghost" data-view="bookings">Back to bookings</button>
       <section class="panel">
-        <h2>${booking.name}</h2>
-        <p class="meta">${booking.phone}${booking.email ? " · " + booking.email : ""}</p>
-        <p>${booking.address}</p>
-        <p class="meta">${booking.preferred_time || ""} · ${statusLabel(booking.status)}</p>
-        <p>Online estimate: ${booking.estimate || "None"}</p>
-        <p>Notes: ${booking.notes || "None"}</p>
+        <div class="clientHead">
+          <div>
+            <h2>${escapeHtml(booking.name)}</h2>
+            <p class="meta">${escapeHtml(formatPhone(booking.phone))}${booking.email ? " · " + escapeHtml(booking.email) : ""}</p>
+          </div>
+          ${statusPill(booking.status)}
+        </div>
+        <p>${escapeHtml(booking.address)}</p>
+        <p class="meta">${escapeHtml(formatWhen(booking.preferred_time))}</p>
+        <p>Online estimate: ${escapeHtml(booking.estimate || "None")}</p>
+        <p>Notes: ${escapeHtml(booking.notes || "None")}</p>
+      </section>
+      <section class="summaryCard" aria-label="Price summary">
+        <div><span>Final total</span><strong>${booking.final_total == null ? "Not set" : money(booking.final_total)}</strong></div>
+        <div><span>Location fee</span><strong>${booking.location_fee == null || booking.location_fee === "" ? "Not set" : money(booking.location_fee)}</strong></div>
+        <div class="due"><span>Balance due</span><strong>${due == null ? "Set the final price first" : money(due)}</strong></div>
       </section>
       <section class="panel">
         <h2>Room photos</h2>
-        <div class="photos">${state.photos.length ? state.photos.map((photo, index) => `<button type="button" data-photo="${index}" aria-label="Enlarge ${photo.room} photo"><img src="${photo.url}" alt="${photo.room}"></button>`).join("") : "<p class='muted'>No photos uploaded.</p>"}</div>
+        <div class="photos">${
+          state.photos.length
+            ? state.photos
+                .map(
+                  (photo, index) => `<figure class="photoCard"><button type="button" data-photo="${index}" aria-label="Enlarge ${escapeHtml(photo.room)} photo"><img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.room)}"></button><figcaption>${escapeHtml(photo.room)}</figcaption></figure>`,
+                )
+                .join("")
+            : emptyState("No room photos yet", "Photos appear here after the client uploads them with the booking.")
+        }</div>
       </section>
       <section class="panel">
         <h2>Evaluated price</h2>
         <form id="price-form" class="grid2">
-          ${rooms.map((room) => `<label>${room.name || room.key}<input name="room-${room.key}" type="number" min="0" step="0.01" value="${prices[room.key] ?? ""}"></label>`).join("")}
-          <label>Travel fee <input name="location_fee" type="number" min="0" step="0.01" value="${booking.location_fee ?? ""}" placeholder="Set after review"></label>
-          <p class="muted">Travel fee ($20–30, based on location) is confirmed by Keep It Pushin after review. It is not part of the online estimate.</p>
+          ${rooms.map((room) => `<label>${escapeHtml(room.name || room.key)}<input name="room-${escapeHtml(room.key)}" type="number" min="0" step="0.01" value="${prices[room.key] ?? ""}"></label>`).join("")}
+          <label>Travel fee <input name="location_fee" type="number" min="0" step="0.01" value="${feeValue}" placeholder="Set for this job"></label>
+          <p class="muted">${FEE_COPY} It is not part of the online estimate.</p>
           <label>Status
             <select name="status">${STATUSES.map(([value, label]) => `<option value="${value}" ${booking.status === value ? "selected" : ""}>${label}</option>`).join("")}</select>
           </label>
           <button type="submit">Save evaluation</button>
         </form>
-        <p>Final total: <strong>${booking.final_total == null ? "Not set" : money(booking.final_total)}</strong></p>
-        <p>Balance due: <strong>${due == null ? "Set the final price first" : money(due)}</strong></p>
         <p id="detail-note" class="note"></p>
         <div class="actions">
           <button type="button" data-start>Mark work started</button>
@@ -280,13 +378,22 @@
       <section class="panel">
         <h2>Record a payment</h2>
         <form id="pay-form" class="grid2">
-          <label>What <select name="kind"><option value="deposit">Deposit $40</option><option value="location_fee">Travel fee</option><option value="balance">Balance</option></select></label>
-          <label>Method <select name="method">${METHODS.map((method) => `<option value="${method}">${method}</option>`).join("")}</select></label>
+          <label>What <select name="kind"><option value="deposit">Deposit $40</option><option value="location_fee">Location fee</option><option value="balance">Balance</option></select></label>
+          <label>Method <select name="method">${METHODS.map((method) => `<option value="${method}">${methodLabel(method)}</option>`).join("")}</select></label>
           <label>Amount <input name="amount" type="number" min="0" step="0.01" value="40"></label>
           <label>Date <input name="paid_on" type="date" value="${nyDate(new Date().toISOString())}"></label>
           <button type="submit">Save payment and receipt</button>
         </form>
-        <div class="list">${paymentsFor(booking.id).map((payment) => `<button type="button" class="rowbtn" data-receipt-payment="${payment.id}"><strong>${money(payment.amount)} · ${payment.kind}</strong><span class="meta">${payment.method} · ${payment.paid_on}</span></button>`).join("") || "<p class='muted'>No payments yet.</p>"}</div>
+        <div class="list">${
+          paymentsFor(booking.id).length
+            ? paymentsFor(booking.id)
+                .map(
+                  (payment) =>
+                    `<button type="button" class="rowbtn" data-receipt-payment="${escapeHtml(payment.id)}"><strong>${money(payment.amount)} · ${escapeHtml(kindLabel(payment.kind))}</strong><span class="meta">${escapeHtml(methodLabel(payment.method))} · ${escapeHtml(formatDay(payment.paid_on))}</span></button>`,
+                )
+                .join("")
+            : emptyState("No payments yet", "Record the deposit, location fee, or balance when the client pays.")
+        }</div>
       </section>`;
   }
 
@@ -297,7 +404,7 @@
       label: room.name || room.key,
       amount: Number(prices[room.key] || 0),
     }));
-    if (booking.location_fee) lines.push({ label: "Travel fee", amount: Number(booking.location_fee) });
+    if (booking.location_fee) lines.push({ label: "Location fee", amount: Number(booking.location_fee) });
     const payments = paymentsFor(booking.id);
     return {
       businessName: config.businessName,
@@ -322,30 +429,30 @@
     const lines = payload.lines || [];
     const payments = payload.payments || [];
     return `<div class="receipt">
-      <p class="kicker">${payload.businessName || config.businessName}</p>
-      <h2>${receipt.kind === "invoice" ? "Final invoice" : "Receipt"} ${receipt.receipt_number}</h2>
-      <p>${receipt.issued_on}</p>
-      <p>${payload.client || ""}<br>${payload.phone || ""}<br>${payload.address || ""}</p>
+      <p class="kicker">${escapeHtml(payload.businessName || config.businessName)}</p>
+      <h2>${receipt.kind === "invoice" ? "Final invoice" : "Receipt"} ${escapeHtml(receipt.receipt_number)}</h2>
+      <p>${escapeHtml(formatDay(receipt.issued_on))}</p>
+      <p>${escapeHtml(payload.client || "")}<br>${escapeHtml(formatPhone(payload.phone))}<br>${escapeHtml(payload.address || "")}</p>
       <table><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
-        ${lines.map((line) => `<tr><td>${line.label}</td><td>${money(line.amount)}</td></tr>`).join("")}
+        ${lines.map((line) => `<tr><td>${escapeHtml(line.label === "Travel fee" ? "Location fee" : line.label)}</td><td>${money(line.amount)}</td></tr>`).join("")}
       </tbody></table>
       <table><thead><tr><th>Payment</th><th>Amount</th></tr></thead><tbody>
-        ${payments.map((payment) => `<tr><td>${payment.paid_on} · ${payment.kind} · ${payment.method}</td><td>${money(payment.amount)}</td></tr>`).join("")}
+        ${payments.map((payment) => `<tr><td>${escapeHtml(formatDay(payment.paid_on))} · ${escapeHtml(kindLabel(payment.kind))} · ${escapeHtml(methodLabel(payment.method))}</td><td>${money(payment.amount)}</td></tr>`).join("")}
       </tbody></table>
       <p>Balance due: <strong>${payload.balanceDue == null ? "Not set" : money(payload.balanceDue)}</strong></p>
-      <p>${payload.ownerName || config.ownerName}</p>
+      <p>${escapeHtml(payload.ownerName || config.ownerName)}</p>
     </div>`;
   }
 
   function renderReceiptView() {
     const receipt = state.receipts.find((item) => item.id === state.selectedReceipt);
     if (!receipt) {
-      view.innerHTML = "<p>Receipt not found.</p>";
+      view.innerHTML = emptyState("Receipt not found", "Open the booking and choose a saved payment receipt.");
       return;
     }
     view.innerHTML = `
       <div class="actions">
-        <button type="button" class="ghost" data-open="${receipt.booking_id}">Back to booking</button>
+        <button type="button" class="ghost" data-open="${escapeHtml(receipt.booking_id)}">Back to booking</button>
         <button type="button" data-print>Print or save PDF</button>
       </div>
       ${receiptHtml(receipt)}`;
@@ -376,6 +483,9 @@
     });
     return totals;
   }
+  function methodChips(totals) {
+    return `<div class="methodRow">${METHODS.map((method) => `<span class="methodChip">${methodLabel(method)} ${money(totals[method])}</span>`).join("")}</div>`;
+  }
 
   function renderRecords() {
     const years = groupedRecords();
@@ -386,29 +496,29 @@
             const months = Object.keys(years[year]).sort().reverse();
             const yearPayments = months.flatMap((month) => years[year][month].payments);
             const totals = methodTotals(yearPayments);
-            return `<section class="panel year" data-year="${year}">
-              <h2>${year}</h2>
+            return `<section class="panel year" data-year="${escapeHtml(year)}">
+              <h2>${escapeHtml(year)}</h2>
               <p>Year total ${money(yearPayments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0))}</p>
-              <p class="meta">${METHODS.map((method) => `${method} ${money(totals[method])}`).join(" · ")}</p>
-              <button type="button" data-csv-year="${year}">Export ${year} CSV</button>
+              ${methodChips(totals)}
+              <button type="button" data-csv-year="${escapeHtml(year)}">Export ${escapeHtml(year)} CSV</button>
               ${months
                 .map((month) => {
                   const group = years[year][month];
                   const monthTotals = methodTotals(group.payments);
-                  return `<section class="panel" data-month="${month}">
-                    <h3>${month}</h3>
+                  return `<section class="monthBlock" data-month="${escapeHtml(month)}">
+                    <h3>${escapeHtml(monthLabel(month))}</h3>
                     <p>${group.bookings.length} bookings · ${group.payments.length} payments · ${group.receipts.length} receipts · ${money(group.payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0))}</p>
-                    <p class="meta">${METHODS.map((method) => `${method} ${money(monthTotals[method])}`).join(" · ")}</p>
-                    <button type="button" class="ghost" data-csv-month="${month}">Export ${month} CSV</button>
+                    ${methodChips(monthTotals)}
+                    <button type="button" class="ghost" data-csv-month="${escapeHtml(month)}">Export ${escapeHtml(month)} CSV</button>
                     <div class="list">${group.bookings.map(bookingButton).join("")}</div>
-                    <div class="list">${group.receipts.map((receipt) => `<button type="button" class="rowbtn" data-receipt="${receipt.id}"><strong>${receipt.receipt_number}</strong><span class="meta">${receipt.kind} · ${receipt.issued_on}</span></button>`).join("")}</div>
+                    <div class="list">${group.receipts.map((receipt) => `<button type="button" class="rowbtn" data-receipt="${escapeHtml(receipt.id)}"><strong>${escapeHtml(receipt.receipt_number)}</strong><span class="meta">${escapeHtml(receipt.kind === "invoice" ? "Invoice" : "Receipt")} · ${escapeHtml(formatDay(receipt.issued_on))}</span></button>`).join("")}</div>
                   </section>`;
                 })
                 .join("")}
             </section>`;
           })
           .join("")
-      : "<p class='muted'>No records yet.</p>";
+      : emptyState("No records yet", "Bookings, payments, and receipts will collect here by year and month.");
   }
 
   function clientGroups() {
@@ -426,15 +536,21 @@
       const group = clientGroups().find((item) => item.key === state.clientKey);
       view.innerHTML = `
         <button type="button" class="ghost" data-clients>All clients</button>
-        <section class="panel"><h2>${group ? group.name : "Client"}</h2><p>${group ? group.phone : ""}</p></section>
-        <div class="list">${group ? group.bookings.map(bookingButton).join("") : ""}</div>`;
+        <section class="panel"><h2>${escapeHtml(group ? group.name : "Client")}</h2><p>${escapeHtml(group ? formatPhone(group.phone) : "")}</p></section>
+        <div class="list">${group && group.bookings.length ? group.bookings.map(bookingButton).join("") : emptyState("No visits for this client", "Bookings for this client will show here.")}</div>`;
       return;
     }
-    view.innerHTML = `<div class="list">${clientGroups()
-      .map(
-        (group) => `<button type="button" class="rowbtn" data-client="${group.key}"><strong>${group.name}</strong><span class="meta">${group.phone} · ${group.bookings.length} booking${group.bookings.length === 1 ? "" : "s"}</span></button>`,
-      )
-      .join("") || "<p class='muted'>No clients yet.</p>"}</div>`;
+    const groups = clientGroups();
+    view.innerHTML = `<div class="list">${
+      groups.length
+        ? groups
+            .map(
+              (group) =>
+                `<button type="button" class="rowbtn" data-client="${escapeHtml(group.key)}"><strong>${escapeHtml(group.name)}</strong><span class="meta">${escapeHtml(formatPhone(group.phone))} · ${group.bookings.length} booking${group.bookings.length === 1 ? "" : "s"}</span></button>`,
+            )
+            .join("")
+        : emptyState("No clients yet", "Clients appear here after the first booking request.")
+    }</div>`;
   }
 
   function csvEscape(value) {
@@ -541,6 +657,8 @@
     if (photo) {
       const item = state.photos[Number(photo.dataset.photo)];
       document.getElementById("lightbox-image").src = item.url;
+      document.getElementById("lightbox-image").alt = item.room;
+      document.getElementById("lightbox-caption").textContent = item.room;
       document.getElementById("lightbox").hidden = false;
       return;
     }
