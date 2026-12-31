@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#eef2ff">
 <title>Book · Keep It Pushin Cleaning Services LLC</title>
 <meta name="description" content="Book residential cleaning in Brooklyn. See the starting price, pick a New York time, and send a booking request. A $40 deposit holds the slot.">
-<link rel="canonical" href="https://ace9x.github.io/keep-it-pushin/book/">
+<link rel="canonical" href="./">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book · Keep It Pushin Cleaning Services LLC">
 <meta property="og:description" content="See the starting price, pick a time, and send a booking request. A $40 deposit holds the slot.">
-<meta property="og:url" content="https://ace9x.github.io/keep-it-pushin/book/">
-<meta property="og:image" content="https://ace9x.github.io/keep-it-pushin/brand/og-image.png">
+<meta property="og:url" content="./">
+<meta property="og:image" content="../brand/og-image.png">
 <link rel="icon" href="../brand/favicon.ico" sizes="any">
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch.png">
@@ -23,12 +23,13 @@
 <link rel="stylesheet" href="../css/interactive.css">
 <link rel="stylesheet" href="../css/book.css">
 <link rel="stylesheet" href="../css/demo.css">
+<script src="../js/site-meta.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "HouseCleaning",
   "name": "Keep It Pushin Cleaning Services LLC",
-  "url": "https://ace9x.github.io/keep-it-pushin/book/",
+  "url": "./",
   "telephone": ["+1-347-614-6606", "+1-917-995-8329"],
   "email": "KeepItPushinCleaningServices@gmail.com",
   "areaServed": "Brooklyn, NY",
@@ -109,7 +110,9 @@
             </div>
           </li></ul>
         <div class="totalRow"><span>Starting at</span><strong data-total>$90.00</strong></div>
-        <p class="sampleNote">Final price confirmed after photos.</p>
+        <p class="sampleNote">Online numbers are starting estimates and do not include the travel fee. <span data-location-fee>Travel fee ($20–30, based on location) is confirmed by Keep It Pushin after review.</span> Add a photo of each room. Andrea-Paige sets the final price in person.</p>
+        <div class="photoRoot" data-photo-root></div>
+        <p class="photoNote" data-photo-note>Please add at least one photo of each selected room. Leave people, documents, and valuables out of the photos.</p>
         <a class="calcBook" href="#book-demo" data-demo="book">Book an appointment</a>
       </div>
       <section class="when">
@@ -120,20 +123,20 @@
       </section>
       <section class="how">
         <h3>Deposit policy</h3>
-        <p>A $40 deposit is required to book any service. If you don't show up, or you cancel within 24 hours or less of the appointment, the deposit is not refunded. Rescheduling is free.</p>
+        <p>A $40 deposit is required to book. The deposit locks the visit so the price can be set fairly before work begins. Travel fee ($20–30, based on location) is confirmed by Keep It Pushin after review. If you don't show up, or you cancel within 24 hours or less of the appointment, the deposit is not refunded. Rescheduling is free.</p>
       </section>
       <section class="how">
         <h3>Before the exact price</h3>
-        <p>Send a few photos or a short video so Andrea-Paige can give you an exact price. Final price confirmed after photos. A bath, kitchen, and living room is from $90.</p>
+        <p>Add photos of each room you select. On arrival, Andrea-Paige evaluates the home and sets the final price. Online numbers are starting estimates only. A bath, kitchen, and living room is from $90.</p>
         <p>Pets that shed: Pet hair add-on, priced with your quote.</p>
-        <p data-pay-copy>A $40 deposit holds the slot and is paid by Venmo @KeepItPushinCleaning. The balance after the visit can be paid by Venmo, cash, check, or ACH.</p>
+        <p data-pay-copy>Pay a $40 deposit to book. Travel fee ($20–30, based on location) is confirmed by Keep It Pushin after review. After the in-person evaluation, the remaining balance is due before work starts.</p>
       </section>
       <section class="how">
         <h3>How it works</h3>
         <ol>
-          <li>Set the rooms. The estimate is the starting price.</li>
-          <li>Pick a time and send your name, phone, and address. A $40 deposit holds the time. Rescheduling is free.</li>
-          <li>Send photos or a short video. Andrea-Paige confirms the final price, then the balance is due after the job.</li>
+          <li>Set the rooms and add photos. The estimate is the starting price.</li>
+          <li>Pick a time and send your name, phone, and address. Pay the $40 deposit to book. Rescheduling is free.</li>
+          <li>On arrival, Andrea-Paige evaluates the home and sets the final price. The remaining balance, the final cleaning price plus the travel fee, minus the $40 deposit, is due before work starts.</li>
         </ol>
       </section>
       <section class="how">
@@ -166,6 +169,7 @@
       <div class="bookFields">
         <label>Name <input name="name" autocomplete="name" required></label>
         <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email"></label>
         <label>Service address <input name="address" autocomplete="street-address" required></label>
         <label>Notes <textarea name="notes" rows="3" placeholder="Pets, entry notes, or a spot that needs extra care"></textarea></label>
         <label class="smsOpt"><input type="checkbox" name="sms" value="yes"> Text me about this appointment. Message and data rates may apply. Reply STOP to opt out.</label>
@@ -191,6 +195,7 @@
       <p class="demoKicker">Request ready</p>
       <h2>Send the request, then hold the slot.</h2>
       <p id="demo-summary"></p>
+      <p id="photo-status" hidden></p>
       <p>If your email app did not open, use the email button. You can text the same summary instead.</p>
       <div class="demoActions">
         <a class="demoHold" id="confirm-email" href="mailto:KeepItPushinCleaningServices@gmail.com">Email the request</a>
@@ -203,6 +208,7 @@
       <div class="demoActions"><button type="button" class="demoHold" data-close>Close</button></div>
     </div>
   </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script src="../js/booking-config.js"></script>
 <script src="../js/demo.js"></script>
 </body>

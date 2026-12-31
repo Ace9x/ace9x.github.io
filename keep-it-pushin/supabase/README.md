@@ -1,0 +1,58 @@
+# Keep It Pushin booking storage
+
+Andrea-Paige Lewis uses this Supabase project to receive booking requests, private room photos, payments, and receipts.
+
+Project URL: `https://jrmdutydltpjoezalczn.supabase.co`
+
+The website uses only the publishable key in `js/booking-config.js`. Do not paste a secret key or service role key into the website.
+
+## Apply the migrations
+
+1. Open the Supabase dashboard for project `jrmdutydltpjoezalczn`.
+2. Open **SQL Editor**.
+3. Run `migrations/001_booking_requests.sql`.
+4. Run `migrations/002_admin.sql`.
+
+## Turn on email sign-in for the admin page
+
+1. Open **Authentication** → **Sign In / Providers** and keep Email enabled.
+2. Open **Authentication** → **URL Configuration**.
+3. Set the Site URL to `https://ace9x.github.io/keep-it-pushin/admin/`.
+4. Add that same address as a redirect URL.
+5. Magic links work with the default email template. To also allow a one-time code, add `{{ .Token }}` to the Magic Link and Confirm signup templates.
+
+Only `KeepItPushinCleaningServices@gmail.com` can read business records. That rule is enforced in the database by `is_admin()`.
+
+## View booking requests
+
+1. Sign in to the Supabase dashboard.
+2. Open **Table Editor**.
+3. Open `booking_requests`.
+4. New requests appear with status `new`. The `rooms` column lists each selected room.
+
+The public website cannot read this table.
+
+## View room photos
+
+1. Open **Storage**.
+2. Open the private bucket `room-photos`.
+3. Open the folder named with the booking id.
+4. Each room folder holds that room’s photos.
+
+The bucket is private. A public link will not open a photo. The admin page opens photos with short-lived signed links after Andrea-Paige signs in.
+
+## Use the admin page
+
+1. Open `https://ace9x.github.io/keep-it-pushin/admin/`.
+2. Enter `KeepItPushinCleaningServices@gmail.com`.
+3. Open the magic link, or enter the one-time code from the email.
+4. Use Dashboard, Bookings, Records, and Clients.
+5. Sign out when finished. The page also signs out after 30 minutes of inactivity.
+
+On a booking, enter the evaluated price for each room and the travel fee for that job, then record the deposit, travel fee, and balance. The travel fee is usually $20–30 based on location and is confirmed after review. It is not added to the online estimate. The remaining balance is the final cleaning total plus the travel fee, minus payments. Record the balance before marking the work started or completed.
+
+Receipts and yearly records can be printed, saved as PDF, or exported as CSV for bookkeeping.
+
+## Retention
+
+Room photos are kept only to quote the job and are deleted after 90 days, or sooner if the client asks. Payment records and receipts are kept for bookkeeping, generally 7 years.
