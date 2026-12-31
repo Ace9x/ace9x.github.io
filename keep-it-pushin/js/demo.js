@@ -449,6 +449,8 @@
   }
 
   function collectRequest() {
+    const trap = document.querySelector('#book-demo [name="company_website"], #demo-form [name="company_website"]');
+    if (trap && trap.value) return null;
     const name = field("name");
     const phone = field("phone");
     const email = field("email");
@@ -518,7 +520,6 @@
     if (!photosRequired()) {
       details.photoNote = "Photos can be added on the booking page or texted with this summary.";
       details.uploadOk = false;
-      return details;
     }
 
     const client = getClient();

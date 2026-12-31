@@ -53,7 +53,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
   function money(value) {
     return Number(value || 0).toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -365,8 +366,8 @@
       <section class="panel" data-tour="price">
         <h2>Evaluated price</h2>
         <form id="price-form" class="grid2">
-          ${rooms.map((room) => `<label>${escapeHtml(room.name || room.key)}<input name="room-${escapeHtml(room.key)}" type="number" min="0" step="0.01" value="${prices[room.key] ?? ""}"></label>`).join("")}
-          <label>Travel fee <input name="location_fee" type="number" min="0" step="0.01" value="${feeValue}" placeholder="Set for this job"></label>
+          ${rooms.map((room) => `<label>${escapeHtml(room.name || room.key)}<input name="room-${escapeHtml(room.key)}" type="number" min="0" step="0.01" value="${escapeHtml(prices[room.key] ?? "")}"></label>`).join("")}
+          <label>Travel fee <input name="location_fee" type="number" min="0" step="0.01" value="${escapeHtml(feeValue)}" placeholder="Set for this job"></label>
           <p class="muted">${FEE_COPY} It is not part of the online estimate.</p>
           <label>Status
             <select name="status">${STATUSES.map(([value, label]) => `<option value="${value}" ${booking.status === value ? "selected" : ""}>${label}</option>`).join("")}</select>
@@ -559,7 +560,8 @@
   }
 
   function csvEscape(value) {
-    const text = String(value ?? "");
+    let text = String(value ?? "");
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
     return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   }
   function downloadCsv(filename, rows) {
@@ -622,7 +624,7 @@
     const adminUrl = `${window.location.origin}${window.location.pathname}`;
     const { error } = await client.auth.signInWithOtp({
       email,
-      options: { shouldCreateUser: true, emailRedirectTo: adminUrl },
+      options: { shouldCreateUser: false, emailRedirectTo: adminUrl },
     });
     loginNote.textContent = error
       ? error.message
