@@ -3,8 +3,8 @@
     businessName: "Keep It Pushin Cleaning Services LLC",
     ownerName: "Andrea-Paige Lewis",
     email: "KeepItPushinCleaningServices@gmail.com",
-    smsPhone: "+13476146606",
-    smsPhoneDisplay: "(347) 614-6606",
+    smsPhone: "+19179958329",
+    smsPhoneDisplay: "(917) 995-8329",
     venmoHandle: "@KeepItPushinCleaning",
     venmoUrl: "https://venmo.com/u/KeepItPushinCleaning",
     depositAmount: 40,
@@ -514,7 +514,7 @@
     const bookingId = crypto.randomUUID();
     details.bookingId = bookingId;
     const fallback =
-      "Please text the room photos to (347) 614-6606 with your booking summary. Your booking request can still be sent.";
+      "Please text the room photos to (917) 995-8329 with your booking summary. Your booking request can still be sent.";
     if (!photosRequired()) {
       details.photoNote = "Photos can be added on the booking page or texted with this summary.";
       details.uploadOk = false;
@@ -608,7 +608,7 @@
     if (photoStatus) {
       photoStatus.hidden = !details.fallback;
       photoStatus.textContent = details.fallback
-        ? "Please text the room photos to (347) 614-6606 with your booking summary."
+        ? "Please text the room photos to (917) 995-8329 with your booking summary."
         : "";
     }
     const mail = document.getElementById("confirm-email");
