@@ -1,4 +1,19 @@
 (function () {
+  const CONFIG_DEFAULTS = {
+    businessName: "Keep It Pushin Cleaning Services LLC",
+    ownerName: "Andrea-Paige Lewis",
+    email: "KeepItPushinCleaningServices@gmail.com",
+    smsPhone: "+13476146606",
+    smsPhoneDisplay: "(347) 614-6606",
+    venmoHandle: "@KeepItPushinCleaning",
+    venmoUrl: "https://venmo.com/u/KeepItPushinCleaning",
+    depositLabel: "$40",
+    stripePaymentLink: "",
+  };
+  function bookingConfig() {
+    return Object.assign({}, CONFIG_DEFAULTS, window.KIP_BOOKING || {});
+  }
+
   const SERVICES = [
     { slug: "bathroom", name: "Bathroom", low: 2500, max: 6 },
     { slug: "kitchen", name: "Kitchen", low: 4000, max: 3 },
@@ -31,7 +46,9 @@
     const part = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
       timeZoneName: "shortOffset",
-    }).formatToParts(date).find((item) => item.type === "timeZoneName");
+    })
+      .formatToParts(date)
+      .find((item) => item.type === "timeZoneName");
     const match = (part ? part.value : "GMT-5").match(/GMT([+-])(\d+)(?::(\d+))?/);
     if (!match) return -300;
     const sign = match[1] === "-" ? -1 : 1;
@@ -82,6 +99,10 @@
       minute: "2-digit",
     }).format(date);
   }
+  function stripeReady() {
+    const link = bookingConfig().stripePaymentLink;
+    return Boolean(link && /^https:\/\/.+/i.test(link));
+  }
 
   const today = nyParts(new Date());
   const tomorrow = nyParts(new Date(zoned(today.y, today.m, today.d, 12, 0).getTime() + 24 * 3600000));
@@ -90,9 +111,8 @@
     const parts = nyParts(instant);
     return { key: ymdKey(parts), parts, sunday: parts.wd === "Sun" };
   });
-  const state = { day: days[0].key, slot: null };
+  const state = { day: days[0].key, slot: null, request: null };
   let shown = quoteLow();
-  let frame = 0;
 
   function slotsFor(day) {
     if (!day || day.sunday) return [];
@@ -109,6 +129,14 @@
       .map((service) => `${qty[service.slug]} ${service.name.toLowerCase()}${qty[service.slug] > 1 ? "s" : ""}`)
       .join(", ");
   }
+  function field(name) {
+    const node = document.querySelector(`#book-demo [name="${name}"]`);
+    return node ? String(node.value || "").trim() : "";
+  }
+  function smsOptIn() {
+    const node = document.querySelector('#book-demo [name="sms"]');
+    return Boolean(node && node.checked);
+  }
 
   function paintTotals() {
     const next = quoteLow();
@@ -123,11 +151,8 @@
     const go = document.getElementById("go-label");
     if (go) {
       const picked = state.slot ? when(new Date(state.slot)) : "an appointment";
-      go.textContent = `Book ${picked}${next > 0 ? ` · ${phrase}` : ""}`;
+      go.innerHTML = `<span>Book ${picked}</span><span>${next > 0 ? phrase : "Add a room"}</span>`;
     }
-  }
-  function animateTo() {
-    paintTotals();
   }
   function paintCounts() {
     SERVICES.forEach((service) => {
@@ -150,7 +175,7 @@
             .join("")
         : "<li><span>No rooms yet</span><span>$0.00</span></li>";
     }
-    animateTo();
+    paintTotals();
   }
 
   function buildDays() {
@@ -181,10 +206,10 @@
       state.slot = slots[0] ? slots[0].toISOString() : null;
     }
     const note = day.sunday
-      ? "Sunday is off. Sample times run Monday through Saturday."
+      ? "Sunday is off. Appointment times run Monday through Saturday."
       : slots.length
-        ? "Sample times in New York. This preview does not check the live calendar."
-        : "Those sample times have already passed.";
+        ? "Times are shown in New York. Andrea-Paige confirms the visit after she receives your request."
+        : "Those times have already passed. Pick another day.";
     document.querySelectorAll("[data-slot-note]").forEach((node) => {
       node.textContent = note;
     });
@@ -200,7 +225,136 @@
       });
     });
     paintPressed();
-    paintTotals(shown);
+    paintTotals();
+  }
+
+  function bookingSummary(details) {
+    const lines = [
+      `${bookingConfig().businessName} booking request`,
+      `Name: ${details.name}`,
+      `Phone: ${details.phone}`,
+      `Address: ${details.address}`,
+      `When: ${details.when}`,
+      `Rooms: ${details.rooms}`,
+      `Estimate: ${details.estimate}`,
+      `Notes: ${details.notes || "None"}`,
+      `SMS updates: ${details.sms ? "Yes, customer opted in" : "No"}`,
+      `Deposit: ${bookingConfig().depositLabel} holds the slot.`,
+    ];
+    return lines.join("\n");
+  }
+  function mailtoHref(summary) {
+    const config = bookingConfig();
+    const subject = encodeURIComponent(`Booking request · ${config.businessName}`);
+    const body = encodeURIComponent(summary);
+    return `mailto:${config.email}?subject=${subject}&body=${body}`;
+  }
+  function smsHref(summary) {
+    return `sms:${bookingConfig().smsPhone}?&body=${encodeURIComponent(summary)}`;
+  }
+  function setNote(text) {
+    const note = document.querySelector("#demo-form [data-slot-note]");
+    if (note) note.textContent = text;
+  }
+  function paintDeposit() {
+    const box = document.getElementById("deposit-step");
+    if (!box) return;
+    const config = bookingConfig();
+    if (stripeReady()) {
+      box.innerHTML = `<p>A ${config.depositLabel} deposit holds this slot. Pay the deposit with the card checkout link, then Andrea-Paige confirms the visit.</p>
+        <p><a class="demoHold depositPay" href="${config.stripePaymentLink}" rel="noopener noreferrer">Pay the ${config.depositLabel} deposit</a></p>`;
+      return;
+    }
+    box.innerHTML = `<p>A ${config.depositLabel} deposit holds this slot. Pay the deposit by Venmo to <a href="${config.venmoUrl}" rel="noopener noreferrer">${config.venmoHandle}</a>.</p>
+      <p><a class="demoHold depositPay" href="${config.venmoUrl}" rel="noopener noreferrer">Pay ${config.depositLabel} on Venmo</a></p>
+      <p class="demoFine">Card checkout is not connected on this site yet. After the visit, the balance can be paid by Venmo, cash, check, or ACH.</p>`;
+  }
+  function paintPayCopy() {
+    const config = bookingConfig();
+    document.querySelectorAll("[data-pay-copy]").forEach((node) => {
+      node.textContent = stripeReady()
+        ? `A ${config.depositLabel} deposit holds the slot. Card checkout is available for the deposit. The balance can be paid by card, Venmo, cash, check, or ACH.`
+        : `A ${config.depositLabel} deposit holds the slot and is paid by Venmo ${config.venmoHandle}. The balance after the visit can be paid by Venmo, cash, check, or ACH.`;
+    });
+  }
+
+  function collectRequest() {
+    const name = field("name");
+    const phone = field("phone");
+    const address = field("address");
+    const notes = field("notes");
+    if (quoteLow() <= 0) {
+      setNote("Add at least one room first.");
+      return null;
+    }
+    if (!state.slot) {
+      setNote("Pick a time first.");
+      return null;
+    }
+    if (!name || !phone || !address) {
+      setNote("Add your name, phone, and service address.");
+      return null;
+    }
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 10) {
+      setNote("Enter a phone number with at least 10 digits.");
+      return null;
+    }
+    return {
+      name,
+      phone,
+      address,
+      notes,
+      sms: smsOptIn(),
+      when: when(new Date(state.slot)),
+      rooms: roomSummary(),
+      estimate: starting(quoteLow()),
+    };
+  }
+
+  const dialog = document.getElementById("book-demo");
+  const form = document.getElementById("demo-form");
+  const done = document.getElementById("demo-done");
+  const signin = document.getElementById("signin-panel");
+
+  function showPanel(mode) {
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    if (form) form.hidden = mode !== "book";
+    if (done) done.hidden = true;
+    if (signin) signin.hidden = mode !== "signin";
+    const title = document.getElementById("demo-title");
+    const lead = document.getElementById("demo-lead");
+    if (mode === "signin") {
+      if (title) title.textContent = "Book without an account";
+      if (lead) {
+        lead.textContent =
+          "Google sign-in is not connected on this site. No Google account data is collected. Request a visit with your name, phone, and address.";
+      }
+    } else {
+      if (title) title.textContent = "Request this visit";
+      if (lead) {
+        lead.textContent =
+          "Send the rooms, estimate, time, and your contact details to Andrea-Paige. A $40 deposit holds the slot after she receives the request.";
+      }
+    }
+    dialog.showModal();
+  }
+
+  function showConfirmation(details) {
+    const summary = bookingSummary(details);
+    state.request = { details, summary, mailto: mailtoHref(summary), sms: smsHref(summary) };
+    const summaryNode = document.getElementById("demo-summary");
+    if (summaryNode) {
+      summaryNode.textContent = `${details.when} · ${details.estimate}. ${details.rooms}. ${details.name}, ${details.phone}, ${details.address}.`;
+    }
+    const mail = document.getElementById("confirm-email");
+    const text = document.getElementById("confirm-text");
+    if (mail) mail.setAttribute("href", state.request.mailto);
+    if (text) text.setAttribute("href", state.request.sms);
+    paintDeposit();
+    if (form) form.hidden = true;
+    if (signin) signin.hidden = true;
+    if (done) done.hidden = false;
   }
 
   document.addEventListener("click", (event) => {
@@ -230,67 +384,51 @@
     if (slot) {
       state.slot = slot.dataset.slot;
       paintPressed();
-      paintTotals(shown);
+      paintTotals();
       return;
     }
     const open = event.target.closest("[data-demo]");
     if (open) {
       event.preventDefault();
-      showDemo(open.dataset.demo || "book");
+      showPanel(open.dataset.demo || "book");
     }
   });
 
-  const dialog = document.getElementById("book-demo");
-  const form = document.getElementById("demo-form");
-  const done = document.getElementById("demo-done");
-  function showDemo(mode) {
-    if (!dialog || typeof dialog.showModal !== "function") return;
-    if (form) form.hidden = false;
-    if (done) done.hidden = true;
-    const title = document.getElementById("demo-title");
-    const lead = document.getElementById("demo-lead");
-    if (mode === "signin") {
-      if (title) title.textContent = "Google sign-in is on the working desk";
-      if (lead) {
-        lead.textContent =
-          "This page is the design preview, so it does not sign anyone in. You can still hold a sample time and see the total.";
-      }
-    } else {
-      if (title) title.textContent = "Hold a sample time";
-      if (lead) {
-        lead.textContent =
-          "The total and the New York time stay on this page. Nothing is saved and nothing is charged.";
-      }
-    }
-    dialog.showModal();
-  }
-  const hold = document.getElementById("demo-hold");
-  if (hold) {
-    hold.addEventListener("click", () => {
-      const note = document.querySelector("#demo-form [data-slot-note]");
-      if (quote() <= 0) {
-        if (note) note.textContent = "Add at least one room first.";
-        return;
-      }
-      if (!state.slot) {
-        if (note) note.textContent = "Pick a sample time first.";
-        return;
-      }
-      const summary = document.getElementById("demo-summary");
-      if (summary) {
-        summary.textContent = `${when(new Date(state.slot))} · ${money(quote())}. ${roomSummary()}.`;
-      }
-      if (form) form.hidden = true;
-      if (done) done.hidden = false;
+  if (form) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const details = collectRequest();
+      if (!details) return;
+      const summary = bookingSummary(details);
+      showConfirmation(details);
+      window.location.href = mailtoHref(summary);
     });
   }
+
+  const copyBtn = document.getElementById("confirm-copy");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      if (!state.request) return;
+      try {
+        await navigator.clipboard.writeText(state.request.summary);
+        copyBtn.textContent = "Summary copied";
+      } catch (error) {
+        copyBtn.textContent = "Copy failed. Use email or text.";
+      }
+    });
+  }
+
   if (dialog) {
     dialog.addEventListener("click", (event) => {
       if (event.target.closest("[data-close]")) dialog.close();
+      const bookInstead = event.target.closest("[data-book-instead]");
+      if (bookInstead) showPanel("book");
     });
     dialog.addEventListener("close", () => {
       if (form) form.hidden = false;
       if (done) done.hidden = true;
+      if (signin) signin.hidden = true;
+      if (copyBtn) copyBtn.textContent = "Copy summary";
     });
   }
 
@@ -371,6 +509,7 @@
     }
   });
 
+  paintPayCopy();
   buildDays();
   buildTimes();
   paintCounts();

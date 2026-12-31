@@ -162,6 +162,7 @@
 .stars { letter-spacing: 0.12em; color: #1446d8; }
 .glow .stars { color: #1340c4; }
 .sampleNote { margin: 8px 0 0; font-size: 0.82rem; color: #8ea0c8; }
+.book .sampleNote, .calc.book .sampleNote { color: #3d4d6b; }
 .dots { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
 .dots button {
   width: 10px;
@@ -199,13 +200,17 @@
   min-height: 48px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   padding: 0 16px;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;
   background: white;
   color: #102056;
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
+.sticky > div { min-width: 0; }
 .sticky.glow { background: #071436; color: white; box-shadow: 0 -10px 28px rgba(7, 20, 54, 0.18); border-radius: 0; }
 .sticky.atelier { background: #12182b; color: white; }
 .sticky.book { background: #10182e; color: white; }
@@ -216,4 +221,9 @@
 @media (max-width: 640px) {
   .rows li { grid-template-columns: 1fr; }
   .calcHead { display: block; }
+}
+@media (max-width: 420px) {
+  .sticky { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .sticky a { padding: 0 12px; font-size: 0.86rem; }
+  .sticky strong { font-size: 0.95rem; }
 }
