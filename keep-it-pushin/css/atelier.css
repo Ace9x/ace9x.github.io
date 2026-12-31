@@ -101,7 +101,7 @@
 .details h3 { margin: 0 0 6px; }
 .details p { margin: 0; color: #44516e; line-height: 1.5; }
 .steps { display: grid; gap: 22px; }
-.steps span { font-family: var(--serif); font-size: 2rem; color: #1446d8; }
+.steps article > span { font-family: var(--serif); font-size: 2rem; color: #1446d8; }
 .steps h3 { margin: 0 0 6px; }
 .steps p { margin: 0; color: #44516e; }
 .close { padding: 10px 20px 48px; }

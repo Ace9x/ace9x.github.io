@@ -271,7 +271,7 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   border: 1px solid rgba(29, 78, 216, 0.1);
   box-shadow: 0 14px 32px rgba(15, 40, 90, 0.07);
 }
-.steps span {
+.steps li > span {
   width: 56px;
   height: 56px;
   border-radius: 50%;
