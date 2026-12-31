@@ -449,6 +449,8 @@
   }
 
   function collectRequest() {
+    const trap = document.querySelector('#book-demo [name="company_website"], #demo-form [name="company_website"]');
+    if (trap && trap.value) return null;
     const name = field("name");
     const phone = field("phone");
     const email = field("email");
