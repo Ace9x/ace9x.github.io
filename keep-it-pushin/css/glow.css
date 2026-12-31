@@ -49,6 +49,7 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
 }
 .logoLink { flex: 1 1 auto; min-width: 0; line-height: 0; margin-right: 10px; }
 .logoLink img { width: auto; height: auto; max-height: 42px; max-width: min(220px, 54vw); object-fit: contain; background: none; }
+.logoMark { display: none; }
 .googleShort { display: none; }
 .header nav { display: flex; align-items: center; gap: 16px; }
 .header nav > a:not(.google) {
@@ -424,13 +425,10 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
   .google { font-size: 0.78rem; padding: 0 10px; }
   .googleFull { display: none; }
   .googleShort { display: inline; }
-  .logoLink {
-    flex: 0 0 auto;
-    overflow: hidden;
-    margin-right: 12px;
-    width: calc(56px * 249 / 129);
-  }
-  .logoLink img {
+  .logoLink { flex: 0 0 auto; margin-right: 12px; }
+  .logoFull { display: none; }
+  .logoLink img.logoMark {
+    display: block;
     height: 56px;
     width: auto;
     max-height: 56px;
