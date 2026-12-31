@@ -24,9 +24,6 @@
   function quoteLow() {
     return SERVICES.reduce((sum, service) => sum + qty[service.slug] * service.low, 0);
   }
-  function quote() {
-    return quoteLow();
-  }
   function starting(cents) {
     return `Starting at ${money(cents)}`;
   }
@@ -126,17 +123,7 @@
     const go = document.getElementById("go-label");
     if (go) {
       const picked = state.slot ? when(new Date(state.slot)) : "an appointment";
-      go.replaceChildren();
-      const whenLine = document.createElement("span");
-      whenLine.className = "goWhen";
-      whenLine.textContent = `Book ${picked}`;
-      go.appendChild(whenLine);
-      if (next > 0) {
-        const priceLine = document.createElement("span");
-        priceLine.className = "goPrice";
-        priceLine.textContent = phrase;
-        go.appendChild(priceLine);
-      }
+      go.textContent = `Book ${picked}${next > 0 ? ` · ${phrase}` : ""}`;
     }
   }
   function animateTo() {
