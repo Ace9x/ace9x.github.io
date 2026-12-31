@@ -75,31 +75,29 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
 }
 .logoLink { flex: 1 1 auto; min-width: 0; line-height: 0; margin-right: 10px; }
 .logoLink img { width: auto; height: auto; max-height: 42px; max-width: min(220px, 54vw); object-fit: contain; background: none; }
-.googleShort { display: none; }
 .header nav { display: flex; align-items: center; gap: 16px; }
-.header nav > a:not(.google) {
+.header nav > a:not(.headerBook) {
   display: none;
   text-decoration: none;
   color: var(--ink);
   font-weight: 700;
   font-size: 0.92rem;
 }
-.google {
+.headerBook {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 18px;
   white-space: nowrap;
   border-radius: 999px;
-  border: 1px solid #d5deee;
-  background: #fff;
-  color: #1f1f1f;
+  background: linear-gradient(180deg, #2f6bff, #1d4ed8);
+  color: #fff;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 0.86rem;
-  box-shadow: 0 6px 16px rgba(15, 40, 90, 0.06);
+  font-weight: 800;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
 }
 .hero { position: relative; padding: 28px 18px 8px; }
 .heroStars { display: none; }
@@ -449,9 +447,7 @@ body.lumen .demoDone .demoActions a.demoGhost { color: #0b1736; border-color: #d
 body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8faff; }
 @media (max-width: 430px) {
   .header { gap: 10px; }
-  .google { font-size: 0.78rem; padding: 0 10px; }
-  .googleFull { display: none; }
-  .googleShort { display: inline; }
+  .headerBook { min-height: 42px; padding: 0 16px; font-size: 0.88rem; }
   .logoLink img { max-height: 38px; }
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
@@ -475,7 +471,7 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
   .heroStars svg:nth-child(1) { width: 18px; height: 18px; left: 46%; top: 18%; }
   .heroStars svg:nth-child(2) { width: 12px; height: 12px; left: 52%; top: 28%; opacity: 0.22; }
   .heroStars svg:nth-child(3) { width: 16px; height: 16px; left: 8%; bottom: 16%; }
-  .header nav > a:not(.google) { display: inline; }
+  .header nav > a:not(.headerBook) { display: inline; }
   .hero {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
