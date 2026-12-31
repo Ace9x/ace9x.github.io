@@ -1,35 +1,11 @@
 body.lumen {
-  background-color: #fbfaf7;
+  background-color: #f8faff;
   background-image: url("../assets/sparkle-white.webp");
   background-repeat: repeat;
-  background-size: 192px 192px;
+  background-size: 160px 160px;
   color: #0b1736;
   color-scheme: light;
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
-}
-body.lumen::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.55;
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(255,255,255,0.98) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 78% 28%, rgba(255,255,255,0.95) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 34% 72%, rgba(255,255,255,0.92) 0 1.1px, transparent 1.9px),
-    radial-gradient(circle at 88% 64%, rgba(255,255,255,0.95) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 56% 12%, rgba(255,255,255,0.9) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 22% 48%, rgba(170,176,186,0.28) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 64% 82%, rgba(170,176,186,0.24) 0 1px, transparent 1.8px);
-  animation: kipGlint 18s ease-in-out infinite;
-}
-@keyframes kipGlint {
-  0%, 100% { opacity: 0.28; }
-  50% { opacity: 0.5; }
-}
-@media (prefers-reduced-motion: reduce) {
-  body.lumen::after { animation: none; opacity: 0.32; }
 }
 body.lumen :focus-visible { outline-color: #1d4ed8; }
 
@@ -43,14 +19,13 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   --tint: #eef4ff;
   position: relative;
   min-height: 100vh;
-  z-index: 1;
   background:
     radial-gradient(900px 420px at 88% 0%, rgba(29, 78, 216, 0.12), transparent 58%),
     radial-gradient(700px 380px at 0% 18%, rgba(56, 189, 248, 0.1), transparent 55%),
     url("../assets/sparkle-white.webp"),
-    #fbfaf7;
+    var(--wash);
   background-repeat: no-repeat, no-repeat, repeat, no-repeat;
-  background-size: auto, auto, 192px 192px, auto;
+  background-size: auto, auto, 160px 160px, auto;
   color: var(--ink);
   overflow-x: clip;
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -75,33 +50,33 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
 }
 .logoLink { flex: 1 1 auto; min-width: 0; line-height: 0; margin-right: 10px; }
 .logoLink img { width: auto; height: auto; max-height: 42px; max-width: min(220px, 54vw); object-fit: contain; background: none; }
+.googleShort { display: none; }
 .header nav { display: flex; align-items: center; gap: 16px; }
-.header nav > a:not(.headerBook) {
+.header nav > a:not(.google) {
   display: none;
   text-decoration: none;
   color: var(--ink);
   font-weight: 700;
   font-size: 0.92rem;
 }
-.headerBook {
+.google {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
   flex: 0 0 auto;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 12px;
   white-space: nowrap;
   border-radius: 999px;
-  background: linear-gradient(180deg, #2f6bff, #1d4ed8);
-  color: #fff;
+  border: 1px solid #d5deee;
+  background: #fff;
+  color: #1f1f1f;
   text-decoration: none;
-  font-weight: 800;
-  font-size: 0.92rem;
-  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+  font-weight: 700;
+  font-size: 0.86rem;
+  box-shadow: 0 6px 16px rgba(15, 40, 90, 0.06);
 }
 .hero { position: relative; padding: 28px 18px 8px; }
-.heroStars { display: none; }
-.heroCopy, .owner { position: relative; z-index: 1; }
 .kicker {
   display: inline-flex;
   margin: 0 0 14px;
@@ -447,7 +422,9 @@ body.lumen .demoDone .demoActions a.demoGhost { color: #0b1736; border-color: #d
 body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8faff; }
 @media (max-width: 430px) {
   .header { gap: 10px; }
-  .headerBook { min-height: 42px; padding: 0 16px; font-size: 0.88rem; }
+  .google { font-size: 0.78rem; padding: 0 10px; }
+  .googleFull { display: none; }
+  .googleShort { display: inline; }
   .logoLink img { max-height: 38px; }
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
@@ -455,23 +432,8 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
 @media (min-width: 900px) {
   .page { padding-bottom: 0; }
   .header { padding: 14px 36px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
-  .logoLink img { max-height: 54px; max-width: min(270px, 42vw); }
-  .heroStars {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .heroStars svg {
-    position: absolute;
-    fill: #071436;
-    opacity: 0.28;
-  }
-  .heroStars svg:nth-child(1) { width: 18px; height: 18px; left: 46%; top: 18%; }
-  .heroStars svg:nth-child(2) { width: 12px; height: 12px; left: 52%; top: 28%; opacity: 0.22; }
-  .heroStars svg:nth-child(3) { width: 16px; height: 16px; left: 8%; bottom: 16%; }
-  .header nav > a:not(.headerBook) { display: inline; }
+  .logoLink img { max-height: 48px; }
+  .header nav > a:not(.google) { display: inline; }
   .hero {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;

@@ -1,13 +1,6 @@
 body.light { background: #f6f7fb; color: #141a2e; color-scheme: light; }
 body.light :focus-visible { outline-color: #1446d8; }
-body.bookish {
-  background-color: #fbfaf7;
-  background-image: url("../assets/sparkle-white.webp");
-  background-repeat: repeat;
-  background-size: 192px 192px;
-  color: #10182e;
-  color-scheme: light;
-}
+body.bookish { background: #eef2ff; color: #10182e; color-scheme: light; }
 body.bookish .bookFields label, body.bookish .smsOpt, body.bookish .consentLine,
 body.light .bookFields label, body.light .smsOpt, body.light .consentLine { color: #f5f8ff; }
 body.lumen .bookFields label, body.lumen .smsOpt, body.lumen .consentLine { color: #0b1736; }
