@@ -17,7 +17,10 @@ body.admin {
   background:
     radial-gradient(900px 420px at 88% 0%, rgba(29, 78, 216, 0.14), transparent 58%),
     radial-gradient(700px 380px at 0% 18%, rgba(56, 189, 248, 0.1), transparent 55%),
-    var(--wash);
+    url("../assets/sparkle-white.webp"),
+    #fbfaf7;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-size: auto, auto, 192px 192px, auto;
   color: var(--ink);
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
 }

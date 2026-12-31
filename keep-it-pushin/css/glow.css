@@ -1,8 +1,33 @@
 body.lumen {
-  background: #f8faff;
+  background-color: #fbfaf7;
+  background-image: url("../assets/sparkle-white.webp");
+  background-repeat: repeat;
+  background-size: 192px 192px;
   color: #0b1736;
   color-scheme: light;
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
+}
+body.lumen::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,0.95) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 28%, rgba(255,255,255,0.9) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 34% 72%, rgba(255,255,255,0.85) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 64%, rgba(255,255,255,0.9) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 56% 12%, rgba(255,255,255,0.8) 0 1px, transparent 1.4px);
+  animation: kipGlint 18s ease-in-out infinite;
+}
+@keyframes kipGlint {
+  0%, 100% { opacity: 0.28; }
+  50% { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.lumen::after { animation: none; opacity: 0.32; }
 }
 body.lumen :focus-visible { outline-color: #1d4ed8; }
 
@@ -16,10 +41,14 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   --tint: #eef4ff;
   position: relative;
   min-height: 100vh;
+  z-index: 1;
   background:
     radial-gradient(900px 420px at 88% 0%, rgba(29, 78, 216, 0.12), transparent 58%),
     radial-gradient(700px 380px at 0% 18%, rgba(56, 189, 248, 0.1), transparent 55%),
-    var(--wash);
+    url("../assets/sparkle-white.webp"),
+    #fbfaf7;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-size: auto, auto, 192px 192px, auto;
   color: var(--ink);
   overflow-x: clip;
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
