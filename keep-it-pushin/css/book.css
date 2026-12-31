@@ -33,7 +33,6 @@ body.bookish :focus-visible { outline-color: #1d4ed8; }
   justify-content: space-between;
   gap: 12px;
   min-height: 64px;
-  max-height: 72px;
   padding: 10px 14px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
   padding-left: max(14px, env(safe-area-inset-left));
@@ -48,8 +47,9 @@ body.bookish :focus-visible { outline-color: #1d4ed8; }
   display: block;
   width: auto;
   height: auto;
-  max-width: 200px;
-  max-height: 44px;
+  height: 118px;
+  max-width: min(100%, 176px);
+  max-height: 118px;
   object-fit: contain;
   object-position: left center;
   background: none;
@@ -196,6 +196,8 @@ body.bookish :focus-visible { outline-color: #1d4ed8; }
 }
 .footer p { margin: 4px 0; }
 .footer a { color: #1d4ed8; }
+.footer > * { min-width: 0; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .sticky.book {
   background: #071436;
   color: #fff;
@@ -235,18 +237,18 @@ body.bookish .demoHold { border-radius: 12px; background: #1d4ed8; }
   .header { gap: 8px; }
 }
 @media (max-width: 360px) {
-  .logoLink img { max-width: 170px; max-height: 40px; }
+  .logoLink img { height: 112px; max-width: min(100%, 168px); max-height: 112px; }
 }
 @media (max-width: 320px) {
-  .logoLink img { max-width: 132px; max-height: 40px; }
+  .logoLink img { height: 116px; max-width: min(100%, 174px); max-height: 116px; }
 }
 @media (max-width: 640px) {
   .whenHead { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 @media (min-width: 900px) {
   .page { padding-bottom: 0; }
-  .header { padding: 14px 36px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); max-height: none; }
-  .logoLink img { max-width: 280px; max-height: 52px; }
+  .header { padding: 14px 36px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+  .logoLink img { height: 132px; max-width: 220px; max-height: 132px; }
   .main { padding: 28px 0 64px; }
 }
 @media (min-width: 980px) {

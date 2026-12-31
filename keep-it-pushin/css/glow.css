@@ -41,15 +41,14 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(29, 78, 216, 0.1);
   box-shadow: 0 10px 30px rgba(15, 40, 90, 0.06);
-  max-height: 72px;
 }
 .logoLink { flex: 0 1 auto; min-width: 0; line-height: 0; }
 .logoLink img {
   display: block;
   width: auto;
-  height: auto;
-  max-width: 200px;
-  max-height: 44px;
+  height: 118px;
+  max-width: min(100%, 176px);
+  max-height: 118px;
   object-fit: contain;
   object-position: left center;
   background: none;
@@ -365,6 +364,8 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
 .concepts { font-size: 16px; }
 .footer a, .footer .concepts a { color: #fff; }
 .footer strong { color: #fff; }
+.footer > * { min-width: 0; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .sticky.glow {
   background: #071436;
   color: #fff;
@@ -406,22 +407,24 @@ body.lumen .demoHold { border-radius: 12px; background: #1d4ed8; }
   .owner { margin-top: 18px; width: min(88vw, 430px); }
   .googleFull { display: none; }
   .googleShort { display: inline; }
-  .header { gap: 8px; max-height: 72px; }
+  .header { gap: 8px; }
 }
 @media (max-width: 430px) {
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
 }
 @media (max-width: 360px) {
-  .logoLink img { max-width: 170px; max-height: 40px; }
+  .footer { grid-template-columns: minmax(0, 1fr); }
+  .logoLink img { height: 112px; max-width: min(100%, 168px); max-height: 112px; }
 }
 @media (max-width: 320px) {
-  .logoLink img { max-width: 132px; max-height: 40px; }
+  .logoLink img { height: 116px; max-width: min(100%, 174px); max-height: 116px; }
+  .google { padding: 0 10px; }
 }
 @media (min-width: 900px) {
   .page { padding-bottom: 0; }
   .header { padding: 14px 36px; padding-top: calc(env(safe-area-inset-top, 0px) + 14px); max-height: none; }
-  .logoLink img { max-width: 280px; max-height: 52px; }
+  .logoLink img { height: 132px; max-width: 220px; max-height: 132px; }
   .header nav > a:not(.google) { display: inline; }
   .hero {
     display: grid;

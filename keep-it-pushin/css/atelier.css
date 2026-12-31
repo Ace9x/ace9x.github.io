@@ -31,7 +31,6 @@ body.light {
   border-bottom: 1px solid rgba(20, 70, 216, 0.1);
   box-shadow: 0 10px 30px rgba(15, 40, 90, 0.06);
   min-height: 64px;
-  max-height: 72px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
 }
 .logoLink { display: flex; align-items: center; line-height: 0; min-width: 0; flex: 0 1 auto; }
@@ -39,8 +38,9 @@ body.light {
   display: block;
   width: auto;
   height: auto;
-  max-width: 200px;
-  max-height: 44px;
+  height: 118px;
+  max-width: min(100%, 176px);
+  max-height: 118px;
   object-fit: contain;
   object-position: left center;
   background: none;
@@ -231,6 +231,8 @@ body.light {
 .signName { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 520; font-size: 1.85rem; line-height: 1.05; color: #141a2e; background: none; }
 .signRole { font-family: "Outfit", "Avenir Next", sans-serif; font-size: 16px; letter-spacing: 0.02em; color: #3d4d6b; background: none; }
 .footer p { margin: 4px 0; color: #3d4d6b; font-size: 16px; }
+.footer > * { min-width: 0; }
+.footer a[href^="mailto:"] { overflow-wrap: anywhere; }
 .sticky.atelier {
   background: #071436;
   color: white;
@@ -247,16 +249,15 @@ body.light {
   .google { min-height: 44px; padding: 0 12px; }
 }
 @media (max-width: 360px) {
-  .header .logo { max-width: 170px; max-height: 40px; }
+  .header .logo { height: 112px; max-width: min(100%, 168px); max-height: 112px; }
 }
 @media (max-width: 320px) {
-  .header .logo { max-width: 132px; max-height: 40px; }
+  .header .logo { height: 116px; max-width: min(100%, 174px); max-height: 116px; }
 }
 @media (min-width: 980px) {
   .page { padding-bottom: 0; }
   .header, .footer, .section, .close { padding-left: 56px; padding-right: 56px; }
-  .header { max-height: none; }
-  .header .logo { max-width: 280px; max-height: 52px; }
+  .header .logo { height: 132px; max-width: 220px; max-height: 132px; }
   .hero { grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 28px 56px 12px; min-height: 0; }
   .owner { margin: 0; width: min(100%, 460px); justify-self: end; }
   .columns { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
