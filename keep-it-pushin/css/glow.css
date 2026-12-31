@@ -424,7 +424,7 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
   .google { font-size: 0.78rem; padding: 0 10px; }
   .googleFull { display: none; }
   .googleShort { display: inline; }
-  .logoLink img { max-height: 38px; }
+  .logoLink img { max-height: 56px; max-width: min(278px, 70vw); }
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
 }
