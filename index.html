@@ -2,65 +2,86 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07080d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0C0E">
 <title>Ace Apps — RigRoute GPS, RigRoute Dispatch, and client builds</title>
 <meta name="description" content="Ace Apps builds RigRoute: free truck-safe GPS and RigRoute Dispatch. 5% of linehaul, no upfront fee, no lock-in, and you approve every load. Plus client websites, stores, and live tools.">
 <meta property="og:title" content="Ace Apps">
 <meta property="og:description" content="Free truck-safe GPS and RigRoute Dispatch, plus websites, stores, and apps for small businesses and creators.">
 <meta property="og:image" content="https://ace9x.github.io/img/rigroute-nav.png">
 <link rel="icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <div class="grain" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span> Ace Apps</a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#rigroute">RigRoute</a>
-    <a href="#dispatch">Dispatch</a>
-    <a href="#hire" class="btn sm">Hire us</a>
-  </nav>
+<header class="nav" id="site-header">
+  <div class="nav-in">
+    <a class="mark" href="#top"><b>ACE APPS</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#rigroute">RigRoute</a>
+      <a href="#dispatch">Dispatch</a>
+      <a href="#hire" class="nav-cta">Hire us</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Ace Apps</p>
-      <h1>Software people use on the job.</h1>
-      <p class="lede">Ace Apps ships working web apps: RigRoute, a free truck-safe GPS with RigRoute Dispatch built in, plus websites, stores, and apps for small businesses and creators.</p>
-      <div class="cta">
-        <a class="btn" href="#hire">Start a project</a>
-        <a class="btn ghost" href="#work">See the work</a>
+    <div class="hair" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div class="wrap hero-main">
+        <p class="eyebrow">Ace Apps</p>
+        <h1 data-split>Software people use <em>on the job.</em></h1>
+        <p class="lede">Ace Apps ships working web apps: RigRoute, a free truck-safe GPS with RigRoute Dispatch built in, plus websites, stores, and apps for small businesses and creators.</p>
+        <div class="cta">
+          <a class="btn" href="#hire">Start a project</a>
+          <a class="btn ghost" href="#work">See the work</a>
+        </div>
+        <div class="mission">
+          <article>
+            <h2>Drivers and small fleets</h2>
+            <p>Free truck-safe GPS and RigRoute Dispatch, one system. 5% of linehaul only. No forced dispatch, no upfront fee, no lock-in. You approve every load.</p>
+          </article>
+          <article>
+            <h2>Businesses and creators</h2>
+            <p>Websites, online stores, and apps, built to open on a phone and stay up.</p>
+          </article>
+          <article>
+            <h2>Clear public tools</h2>
+            <p>Research, training, booking, and community sites that say what they do and what they do not do.</p>
+          </article>
+        </div>
       </div>
-      <div class="mission">
-        <article>
-          <h2>Drivers and small fleets</h2>
-          <p>Free truck-safe GPS and RigRoute Dispatch, one system. 5% of linehaul only. No forced dispatch, no upfront fee, no lock-in. You approve every load.</p>
-        </article>
-        <article>
-          <h2>Businesses and creators</h2>
-          <p>Websites, online stores, and apps, built to open on a phone and stay up.</p>
-        </article>
-        <article>
-          <h2>Clear public tools</h2>
-          <p>Research, training, booking, and community sites that say what they do and what they do not do.</p>
-        </article>
-      </div>
+      <aside class="hero-side" aria-label="Live work">
+        <a href="#rigroute"><span>01</span><span><b>RigRoute GPS</b><small>Live truck-safe navigation</small></span></a>
+        <a href="#dispatch"><span>02</span><span><b>RigRoute Dispatch</b><small>Live, 5% of linehaul</small></span></a>
+        <a href="https://ace9x.github.io/edgepro-web/" target="_blank" rel="noopener"><span>03</span><span><b>EdgePro</b><small>Live sports research</small></span></a>
+        <a href="https://ace9x.github.io/rocapulco-supreme-web/" target="_blank" rel="noopener"><span>04</span><span><b>Rocapulco Supreme</b><small>Live black-car booking</small></span></a>
+        <a href="https://ace9x.github.io/wickedlyfe/" target="_blank" rel="noopener"><span>05</span><span><b>Wicked Lyfe</b><small>Client work, apparel and music</small></span></a>
+        <a href="#work"><span>06</span><span><b>Everything that is live</b><small>Open the full work list</small></span></a>
+      </aside>
     </div>
   </section>
 
-  <section class="section" id="roadmap">
+  <div class="marquee" aria-hidden="true" tabindex="0">
+    <div class="marquee-track">
+      <span>RigRoute GPS</span><span>RigRoute Dispatch</span><span>EdgePro</span><span>Rocapulco Supreme</span><span>Wicked Lyfe</span><span>Poker Dealer Trainer</span><span>Say Yes to the Jets</span><span>Ace Apps Studio</span>
+      <span>RigRoute GPS</span><span>RigRoute Dispatch</span><span>EdgePro</span><span>Rocapulco Supreme</span><span>Wicked Lyfe</span><span>Poker Dealer Trainer</span><span>Say Yes to the Jets</span><span>Ace Apps Studio</span>
+    </div>
+  </div>
+  <p class="sr">Live work: RigRoute GPS, RigRoute Dispatch, EdgePro, Rocapulco Supreme, Wicked Lyfe, Poker Dealer Trainer, Say Yes to the Jets, Ace Apps Studio.</p>
+
+  <section class="section band-stone" id="roadmap">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">01 — Roadmap</p>
-        <h2>Milestones, in order</h2>
+        <h2 data-split>Milestones, <em>in order</em></h2>
       </div>
       <ol class="steps">
         <li class="step reveal">
@@ -106,12 +127,12 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">02 — Work</p>
-        <h2>Everything that is live</h2>
+        <h2 data-split>Everything that is <em>live</em></h2>
       </div>
       <div class="projects">
         <article class="card reveal" id="rigroute">
-          <div class="visual">
-            <img src="img/rigroute-nav.png" alt="RigRoute turn-by-turn navigation with grade warnings and a speed limit" width="640" height="400">
+          <div class="visual phone">
+            <img src="img/rigroute-nav.png" alt="RigRoute turn-by-turn navigation with grade warnings and a speed limit" width="1170" height="1992">
           </div>
           <div class="card-body">
             <div class="meta"><p class="eyebrow">Logistics · Navigation</p><span class="pill">Live</span></div>
@@ -128,19 +149,8 @@
         </article>
 
         <article class="card reveal">
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="dBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a2340"/><stop offset="1" stop-color="#0c1018"/></linearGradient>
-              </defs>
-              <rect width="640" height="400" fill="url(#dBg)"/>
-              <g stroke="rgba(255,255,255,.06)" stroke-width="1"><path d="M0 80H640M0 160H640M0 240H640M0 320H640M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400"/></g>
-              <path d="M78 292C170 286 214 150 318 156S470 246 568 96" fill="none" stroke="#D6AA4C" stroke-width="4" stroke-linecap="round"/>
-              <circle cx="78" cy="292" r="8" fill="#D6AA4C"/>
-              <circle cx="568" cy="96" r="8" fill="#f4f6f8"/>
-              <rect x="40" y="36" width="176" height="48" rx="24" fill="rgba(7,8,13,.72)" stroke="rgba(214,170,76,.55)"/>
-              <text x="128" y="67" text-anchor="middle" fill="#D6AA4C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="600">5% of linehaul</text>
-            </svg>
+          <div class="visual wide">
+            <img src="img/rigroute-dispatch.png" alt="RigRoute Dispatch loads, live status, and proof of delivery" width="1440" height="900">
           </div>
           <div class="card-body">
             <div class="meta"><p class="eyebrow">RigRoute · Dispatch</p><span class="pill">Live</span></div>
@@ -156,8 +166,8 @@
         </article>
 
         <article class="card reveal">
-          <div class="visual">
-            <img src="img/edgepro-today.png" alt="EdgePro Today screen with league filters and a research-only note" width="640" height="400">
+          <div class="visual phone">
+            <img src="img/edgepro-today.png" alt="EdgePro Today screen with league filters and a research-only note" width="780" height="1258">
           </div>
           <div class="card-body">
             <div class="meta"><p class="eyebrow">Sports research</p><span class="pill">Live</span></div>
@@ -173,20 +183,8 @@
         </article>
 
         <article class="card reveal">
-          <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="rBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1a16"/><stop offset="1" stop-color="#0c0d12"/></linearGradient>
-              </defs>
-              <rect width="640" height="400" fill="url(#rBg)"/>
-              <path d="M96 248h40l28-36h196l36 36h52c18 0 28 14 28 30v18H68v-18c0-16 10-30 28-30z" fill="none" stroke="#D6AA4C" stroke-width="3"/>
-              <circle cx="188" cy="296" r="22" fill="none" stroke="#f4f6f8" stroke-width="3"/>
-              <circle cx="452" cy="296" r="22" fill="none" stroke="#f4f6f8" stroke-width="3"/>
-              <path d="M168 212h92" stroke="#D6AA4C" stroke-width="3" stroke-linecap="round"/>
-              <rect x="392" y="48" width="196" height="92" rx="16" fill="rgba(7,8,13,.72)" stroke="rgba(214,170,76,.5)"/>
-              <text x="490" y="86" text-anchor="middle" fill="#f4f6f8" font-family="Inter, system-ui, sans-serif" font-size="16">Upfront quote</text>
-              <text x="490" y="116" text-anchor="middle" fill="#D6AA4C" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700">No surge</text>
-            </svg>
+          <div class="visual phone">
+            <img src="img/rocapulco.png" alt="Rocapulco Supreme rider booking screen with upfront fares" width="780" height="1688">
           </div>
           <div class="card-body">
             <div class="meta"><p class="eyebrow">Black-car booking</p><span class="pill">Live</span></div>
@@ -203,12 +201,12 @@
 
         <article class="card reveal">
           <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#100e12"/>
-              <path d="M70 250c40-70 70-70 110 0s70 70 110 0 70-70 110 0 70 70 110 0" fill="none" stroke="#D6AA4C" stroke-width="3" stroke-linecap="round"/>
-              <path d="M210 86h70l18 28H192z" fill="none" stroke="#f4f6f8" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M228 114v70M262 114v70" stroke="#f4f6f8" stroke-width="3"/>
-              <text x="430" y="210" fill="#f4f6f8" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="92" font-weight="800">W</text>
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
+              <rect width="640" height="400" fill="#090a0c"/>
+              <path d="M70 250c40-70 70-70 110 0s70 70 110 0 70-70 110 0 70 70 110 0" fill="none" stroke="#C6A15B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M210 86h70l18 28H192z" fill="none" stroke="#F3EFE6" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M228 114v70M262 114v70" stroke="#F3EFE6" stroke-width="3"/>
+              <text x="430" y="210" fill="#F3EFE6" font-family="Syne, sans-serif" font-size="92" font-weight="800">W</text>
             </svg>
           </div>
           <div class="card-body">
@@ -225,14 +223,14 @@
 
         <article class="card reveal">
           <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#0d241c"/>
-              <rect x="78" y="70" width="150" height="210" rx="12" fill="#f4f6f8"/>
-              <path d="M118 120h70M118 150h70M118 180h48" stroke="#0d241c" stroke-width="6" stroke-linecap="round"/>
-              <rect x="168" y="110" width="150" height="210" rx="12" fill="#10131c" stroke="#D6AA4C" stroke-width="3" transform="rotate(8 243 215)"/>
-              <circle cx="470" cy="200" r="78" fill="none" stroke="#D6AA4C" stroke-width="8"/>
-              <circle cx="470" cy="200" r="48" fill="none" stroke="rgba(244,246,248,.7)" stroke-width="3"/>
-              <text x="470" y="208" text-anchor="middle" fill="#D6AA4C" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700">Practice</text>
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
+              <rect width="640" height="400" fill="#090a0c"/>
+              <rect x="78" y="70" width="150" height="210" fill="#F3EFE6"/>
+              <path d="M118 120h70M118 150h70M118 180h48" stroke="#0B0C0E" stroke-width="6" stroke-linecap="round"/>
+              <rect x="168" y="110" width="150" height="210" fill="#14161A" stroke="#C6A15B" stroke-width="3" transform="rotate(8 243 215)"/>
+              <circle cx="470" cy="200" r="78" fill="none" stroke="#C6A15B" stroke-width="8"/>
+              <circle cx="470" cy="200" r="48" fill="none" stroke="rgba(243,239,230,.7)" stroke-width="3"/>
+              <text x="470" y="208" text-anchor="middle" fill="#C6A15B" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">Practice</text>
             </svg>
           </div>
           <div class="card-body">
@@ -250,15 +248,12 @@
 
         <article class="card reveal">
           <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="jBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12182c"/><stop offset="1" stop-color="#07080d"/></linearGradient>
-              </defs>
-              <rect width="640" height="400" fill="url(#jBg)"/>
-              <ellipse cx="320" cy="210" rx="230" ry="120" fill="none" stroke="rgba(214,170,76,.85)" stroke-width="3"/>
-              <ellipse cx="320" cy="210" rx="150" ry="72" fill="#123024" stroke="rgba(244,246,248,.35)"/>
-              <path d="M250 210h140" stroke="rgba(244,246,248,.45)" stroke-width="2"/>
-              <g fill="#D6AA4C">
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
+              <rect width="640" height="400" fill="#090a0c"/>
+              <ellipse cx="320" cy="210" rx="230" ry="120" fill="none" stroke="rgba(198,161,91,.85)" stroke-width="3"/>
+              <ellipse cx="320" cy="210" rx="150" ry="72" fill="#1A0C0B" stroke="rgba(243,239,230,.35)"/>
+              <path d="M250 210h140" stroke="rgba(243,239,230,.45)" stroke-width="2"/>
+              <g fill="#C6A15B">
                 <circle cx="120" cy="150" r="4"/><circle cx="160" cy="112" r="4"/><circle cx="230" cy="88" r="4"/><circle cx="320" cy="78" r="4"/>
                 <circle cx="410" cy="88" r="4"/><circle cx="480" cy="112" r="4"/><circle cx="520" cy="150" r="4"/><circle cx="530" cy="210" r="4"/>
                 <circle cx="110" cy="210" r="4"/><circle cx="120" cy="270" r="4"/><circle cx="180" cy="312" r="4"/><circle cx="260" cy="332" r="4"/>
@@ -280,22 +275,22 @@
 
         <article class="card reveal">
           <div class="visual" aria-hidden="true">
-            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
-              <rect width="640" height="400" fill="#10131c"/>
+            <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet">
+              <rect width="640" height="400" fill="#090a0c"/>
               <g>
-                <rect x="86" y="78" width="300" height="190" rx="16" fill="#0c0e14" stroke="rgba(255,255,255,.16)"/>
-                <rect x="86" y="78" width="300" height="36" rx="16" fill="#181c28"/>
-                <circle cx="112" cy="96" r="5" fill="#D6AA4C"/><circle cx="130" cy="96" r="5" fill="rgba(255,255,255,.3)"/>
-                <rect x="110" y="140" width="120" height="12" rx="6" fill="#f4f6f8"/>
-                <rect x="110" y="166" width="180" height="8" rx="4" fill="rgba(255,255,255,.35)"/>
-                <rect x="110" y="196" width="70" height="36" rx="10" fill="#D6AA4C"/>
-                <rect x="250" y="150" width="110" height="70" rx="12" fill="#1c2438" stroke="rgba(214,170,76,.4)"/>
+                <rect x="86" y="78" width="300" height="190" fill="#14161A" stroke="rgba(243,239,230,.16)"/>
+                <rect x="86" y="78" width="300" height="36" fill="#1c1f26"/>
+                <circle cx="112" cy="96" r="5" fill="#C6A15B"/><circle cx="130" cy="96" r="5" fill="rgba(243,239,230,.3)"/>
+                <rect x="110" y="140" width="120" height="12" fill="#F3EFE6"/>
+                <rect x="110" y="166" width="180" height="8" fill="rgba(243,239,230,.35)"/>
+                <rect x="110" y="196" width="70" height="36" fill="#C6A15B"/>
+                <rect x="250" y="150" width="110" height="70" fill="#1c2438" stroke="rgba(198,161,91,.4)"/>
               </g>
-              <rect x="250" y="150" width="300" height="180" rx="16" fill="#141822" stroke="rgba(214,170,76,.55)"/>
-              <rect x="274" y="178" width="150" height="14" rx="7" fill="#f4f6f8"/>
-              <rect x="274" y="208" width="210" height="8" rx="4" fill="rgba(255,255,255,.28)"/>
-              <rect x="274" y="226" width="170" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
-              <rect x="274" y="260" width="92" height="34" rx="17" fill="#D6AA4C"/>
+              <rect x="250" y="150" width="300" height="180" fill="#14161A" stroke="rgba(198,161,91,.55)"/>
+              <rect x="274" y="178" width="150" height="14" fill="#F3EFE6"/>
+              <rect x="274" y="208" width="210" height="8" fill="rgba(243,239,230,.28)"/>
+              <rect x="274" y="226" width="170" height="8" fill="rgba(243,239,230,.18)"/>
+              <rect x="274" y="260" width="92" height="34" fill="#C6A15B"/>
             </svg>
           </div>
           <div class="card-body">
@@ -318,7 +313,7 @@
       <div class="hire-panel reveal">
         <div class="hire">
           <p class="eyebrow">RigRoute · Dispatch</p>
-          <h2>Dispatch that keeps your truck loaded.</h2>
+          <h2 data-split>Dispatch that keeps your truck <em>loaded.</em></h2>
           <p>RigRoute Dispatch sits with the free truck-safe GPS. We find the loads, fight for the rate, and handle the paperwork, so you just drive.</p>
           <ul class="points">
             <li>Load sourcing matched to your lanes, equipment and schedule</li>
@@ -393,11 +388,11 @@
     </div>
   </section>
 
-  <section class="section" id="how">
+  <section class="section band-ox" id="how">
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">03 — How we build</p>
-        <h2>Ships, then stays up</h2>
+        <h2 data-split>Ships, then <em>stays up</em></h2>
       </div>
       <div class="how">
         <article class="reveal"><h3>Ships fast, keeps working</h3><p>Installable web apps that work offline, update themselves, and run on any phone with no app store wait.</p></article>
@@ -412,7 +407,7 @@
       <div class="hire-panel reveal">
         <div class="hire">
           <p class="eyebrow">04 — Contact</p>
-          <h2>Tell us about your project</h2>
+          <h2 data-split>Tell us about your <em>project</em></h2>
           <p>Dispatch, a client site, or a new app. We reply by email, usually within two business days.</p>
         </div>
         <form id="lead" novalidate>
@@ -441,7 +436,7 @@
 
 <footer>
   <div class="foot">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">A</span> Ace Apps</a>
+    <a class="mark" href="#top"><b>ACE APPS</b></a>
     <nav>
       <a href="#work">Work</a>
       <a href="#rigroute">RigRoute</a>
