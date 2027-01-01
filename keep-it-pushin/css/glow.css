@@ -1,5 +1,8 @@
 body.lumen {
-  background: #f8faff;
+  background-color: #f7f8fb;
+  background-image: url("../brand/pearl-glitter.webp");
+  background-repeat: repeat;
+  background-size: 192px 192px;
   color: #0b1736;
   color-scheme: light;
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
@@ -19,7 +22,9 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
   background:
     radial-gradient(900px 420px at 88% 0%, rgba(29, 78, 216, 0.12), transparent 58%),
     radial-gradient(700px 380px at 0% 18%, rgba(56, 189, 248, 0.1), transparent 55%),
+    url("../brand/pearl-glitter.webp") repeat,
     var(--wash);
+  background-size: auto, auto, 192px 192px, auto;
   color: var(--ink);
   overflow-x: clip;
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -44,6 +49,7 @@ body.lumen :focus-visible { outline-color: #1d4ed8; }
 }
 .logoLink { flex: 1 1 auto; min-width: 0; line-height: 0; margin-right: 10px; }
 .logoLink img { width: auto; height: auto; max-height: 42px; max-width: min(220px, 54vw); object-fit: contain; background: none; }
+.logoMark { display: none; }
 .googleShort { display: none; }
 .header nav { display: flex; align-items: center; gap: 16px; }
 .header nav > a:not(.google) {
@@ -419,7 +425,15 @@ body.lumen .bookFields input, body.lumen .bookFields textarea { background: #f8f
   .google { font-size: 0.78rem; padding: 0 10px; }
   .googleFull { display: none; }
   .googleShort { display: inline; }
-  .logoLink img { max-height: 38px; }
+  .logoLink { flex: 0 0 auto; margin-right: 12px; }
+  .logoFull { display: none; }
+  .logoLink img.logoMark {
+    display: block;
+    height: 56px;
+    width: auto;
+    max-height: 56px;
+    max-width: none;
+  }
   .tileTop { grid-template-columns: 44px 1fr; }
   .tile .amount { grid-column: 2; }
 }

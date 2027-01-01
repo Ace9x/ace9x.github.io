@@ -1,6 +1,9 @@
 body.legal {
   margin: 0;
-  background: #f8faff;
+  background-color: #f7f8fb;
+  background-image: url("../brand/pearl-glitter.webp");
+  background-repeat: repeat;
+  background-size: 192px 192px;
   color: #0b1736;
   font-family: "Plus Jakarta Sans", "Avenir Next", sans-serif;
   color-scheme: light;
